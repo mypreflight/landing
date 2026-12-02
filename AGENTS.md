@@ -63,8 +63,14 @@ template markup at all — keep it tidy by hand.
   commit with `package.json`'s `version` and create a GitHub release.
 - Once that deploy succeeds, `.github/workflows/announce.yml` posts any new Discord announcement
   (see "Discord announcements" below).
-- **Bump `package.json` `version` whenever a PR should produce a new release tag.** The "Check app
-  version is unique" step in `integrate.yml` fails the PR check when the version is already tagged.
+- **Title every PR as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/)**
+  (`feat: …`, `fix(scope): …`, `feat!: …`; a changelog entry is `docs(changelog): …`) and never edit
+  `version` in `package.json`. The `version` check sets it on the PR from `main` and the title: `feat`
+  raises the minor version, a `!` before the colon the major version, and every other type (`build`,
+  `chore`, `ci`, `docs`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`) the patch version. Any
+  other title fails the check. It commits to the PR branch, and after each merge to `main` the
+  `update-pull-requests` workflow merges `main` into every open PR, so pull before you push. PRs are
+  squashed under their title.
 - There is deliberately no `public/CNAME`: `mypreflight.io` is still the verified Pages domain of
   `flight-tracker-app`. See README "Deployment" before touching domains.
 - Use the newest major version of every GitHub Action.
@@ -293,7 +299,8 @@ still lands there), and the Transponder can do the same with `/changelog/transpo
 index page scrolls to the newest entry at or below that version and marks it "Latest in your
 version". Any version works, including patch releases without an entry and releases newer than the
 last landing build. Each version's first entry also carries a `#v<version>` anchor. For an app
-change, pin the version that PR released; for an API change, the app version that was live when it
+change, pin the version that PR released (while it is open, the version its `version` check set,
+which moves up if another app PR merges first, so check it again once it merges); for an API change, the app version that was live when it
 shipped; for a Transponder change, the Transponder version that release tagged. Versions must never
 go backwards in date order within a changelog; `getChangelog()` fails the build if one does.
 

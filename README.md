@@ -47,13 +47,15 @@ Node 26 (see `.nvmrc`).
 
 ## CI/CD
 
-- **Pull request** (`.github/workflows/integrate.yml`) — checks the `package.json` version is not
-  already tagged, then runs `lint`, `astro check` and `build`.
+- **Pull request** (`.github/workflows/integrate.yml`) — runs `lint`, `astro check` and `build`.
+- **Pull request** (`.github/workflows/version.yml`) — checks the title is a Conventional Commit and
+  sets `version` in `package.json` from it.
 - **Push to `main`** (`.github/workflows/deploy.yml`) — builds and deploys to GitHub Pages, then
   tags the commit with `package.json`'s `version` and creates a GitHub release.
 
-Bump `version` in `package.json` on every PR that should produce a release tag; the PR check fails
-when the version already exists as a tag.
+Title every PR as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) and leave
+`version` alone: `feat` raises the minor version, a `!` before the colon the major version, and every
+other type the patch version.
 
 ## Deployment
 

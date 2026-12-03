@@ -8,22 +8,22 @@ figures:
   - before:
       light: ./briefing-before-light.avif
       dark: ./briefing-before-dark.avif
-      alt: "The second column of the Preflight briefing while boarding: the Fuel card with taxi 0.80 t, trip 60.70 t, contingency 3.00 t, alternate 4.20 t, final reserve 2.90 t and block fuel 71.64 t, then the Loadsheet card and the weather at New York."
+      alt: "The second column of the Preflight briefing while boarding: the Fuel card with taxi 0.80 t, trip 60.70 t, contingency 3.00 t, alternate 4.20 t, final reserve 2.90 t and block fuel 71.64 t, then the Loadsheet card with 348 passengers and the weather at New York."
       caption: "While GSX boarded, the briefing showed the fuel and the loadsheet, and nothing of the boarding itself."
     after:
       light: ./briefing-after-light.avif
       dark: ./briefing-after-dark.avif
-      alt: "The same column opening with a Boarding card, as counted by GSX: estimated finish 12:26Z, in 11m. Passengers 87/180, done about 12:24Z. Bags 60%. Front hold 12/20 ULDs, trip 3 of 5, done about 12:26Z. Rear hold 16/16 ULDs, trip 4 of 4."
+      alt: "The same column opening with a Boarding card, as counted by GSX: estimated finish 08:41Z, in 11m. Passengers 87/180, done about 08:39Z. Bags 60%. Front hold 12/20 ULDs, trip 3 of 5, done about 08:41Z. Rear hold 16/16 ULDs, trip 4 of 4. The Fuel card follows."
       caption: "The finish is the latest of the passengers and the holds."
   - before:
       light: ./phase-before-light.avif
       dark: ./phase-before-dark.avif
-      alt: "The flight progress card while boarding: Boarding in progress, time to off-block 00:19:57 against 12:36Z, the lifecycle track and the Finish boarding button."
+      alt: "The flight progress card while boarding: Boarding in progress, time to off-block 00:20:00 against 08:50Z, the lifecycle track and the Finish boarding button."
       caption: "The progress card counted down to off-block only."
     after:
       light: ./phase-after-light.avif
       dark: ./phase-after-dark.avif
-      alt: "The same card with a line under the countdown: Boarding ends about 12:27Z, in 11m, per GSX."
+      alt: "The same card with a line under the countdown: Boarding ends about 08:41Z, in 11m, per GSX."
       caption: "GSX's estimated finish sits under the countdown to off-block."
 ---
 

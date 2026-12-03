@@ -1,6 +1,6 @@
 ---
 title: "See the stages your SimBrief import works through"
-date: 2026-12-03T09:10:09Z
+date: 2026-12-03T09:15:35Z
 version: "2.142.0"
 area: "Dashboard"
 summary: "While Import and check in runs, the SimBrief import window lists the stages of the import in the order they run, from retrieving the OFP to checking you in, with your callsign, registration and route beside the stages that use them. If the import is refused, the stage it stopped at is marked."

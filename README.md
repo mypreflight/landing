@@ -47,13 +47,15 @@ Node 26 (see `.nvmrc`).
 
 ## CI/CD
 
-- **Pull request** (`.github/workflows/integrate.yml`) — checks the `package.json` version is not
-  already tagged, then runs `lint`, `astro check` and `build`.
+- **Pull request** (`.github/workflows/integrate.yml`) — runs `lint`, `astro check` and `build`.
+- **Pull request** (`.github/workflows/version.yml`) — checks the title is a Conventional Commit and
+  sets `version` in `package.json` from it.
 - **Push to `main`** (`.github/workflows/deploy.yml`) — builds and deploys to GitHub Pages, then
   tags the commit with `package.json`'s `version` and creates a GitHub release.
 
-Bump `version` in `package.json` on every PR that should produce a release tag; the PR check fails
-when the version already exists as a tag.
+Title every PR as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) and leave
+`version` alone: `feat` raises the minor version, a `!` before the colon the major version, and every
+other type the patch version.
 
 ## Deployment
 
@@ -65,6 +67,10 @@ rather than through a `public/CNAME` file, which is why none is committed. `site
 and correct.
 
 `APP_URL` in `src/constants.ts` points at `https://app.mypreflight.io`, which is the app.
+
+After each deploy, `announce.yml` posts new announcements from `discord/` to the Discord releases
+channel through the webhook in the `DISCORD_RELEASES_WEBHOOK_URL` secret of the `discord`
+environment, which only `main` can use. AGENTS.md, "Discord announcements", has the details.
 
 GitHub Pages serves every asset with `Cache-Control: max-age=600` and does not allow custom
 headers. That is the one cost of self-hosting the font (see "Fonts"): repeat visitors revalidate it

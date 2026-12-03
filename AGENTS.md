@@ -61,8 +61,16 @@ template markup at all — keep it tidy by hand.
 
 - Push to `main` runs `.github/workflows/deploy.yml`: build, deploy to GitHub Pages, then tag the
   commit with `package.json`'s `version` and create a GitHub release.
-- **Bump `package.json` `version` whenever a PR should produce a new release tag.**
-  `.github/bin/check_version_is_free` fails the PR check when the version is already tagged.
+- Once that deploy succeeds, `.github/workflows/announce.yml` posts any new Discord announcement
+  (see "Discord announcements" below).
+- **Title every PR as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/)**
+  (`feat: …`, `fix(scope): …`, `feat!: …`; a changelog entry is `docs(changelog): …`) and never edit
+  `version` in `package.json`. The `version` check sets it on the PR from `main` and the title: `feat`
+  raises the minor version, a `!` before the colon the major version, and every other type (`build`,
+  `chore`, `ci`, `docs`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`) the patch version. Any
+  other title fails the check. It commits to the PR branch, and after each merge to `main` the
+  `update-pull-requests` workflow merges `main` into every open PR, so pull before you push. PRs are
+  squashed under their title.
 - There is deliberately no `public/CNAME`: `mypreflight.io` is still the verified Pages domain of
   `flight-tracker-app`. See README "Deployment" before touching domains.
 - Use the newest major version of every GitHub Action.
@@ -291,7 +299,8 @@ still lands there), and the Transponder can do the same with `/changelog/transpo
 index page scrolls to the newest entry at or below that version and marks it "Latest in your
 version". Any version works, including patch releases without an entry and releases newer than the
 last landing build. Each version's first entry also carries a `#v<version>` anchor. For an app
-change, pin the version that PR released; for an API change, the app version that was live when it
+change, pin the version that PR released (while it is open, the version its `version` check set,
+which moves up if another app PR merges first, so check it again once it merges); for an API change, the app version that was live when it
 shipped; for a Transponder change, the Transponder version that release tagged. Versions must never
 go backwards in date order within a changelog; `getChangelog()` fails the build if one does.
 
@@ -330,6 +339,58 @@ colour, faint at half intensity), 88 columns, 14 px by 16 px of padding, on a pa
 background, captured at device scale 2. Before and after share one row count. Use the seeded pilot,
 AAL4908 (checked in, Boston to Philadelphia) or AAL4912 (in cruise), and the API and ADS-B receiver
 versions that were live at the time. The console has one theme, so these shots have `light` only.
+
+## Discord announcements
+
+The update posts in the MyPreflight Discord's releases channel come from this repo. Each is a folder
+in `discord/` named `YYYY-MM-DD-<slug>` after the day it's written, holding `post.md` and up to ten
+images named `01-<what-it-shows>.png`, `02-...`, posted in that order. `discord/` sits outside `src/`
+on purpose: nothing in it reaches the website.
+
+```markdown
+---
+changelog: app
+version: "2.132.0"
+---
+
+**Vertical profile is now live, clickable and zoomable!**
+
+The vertical profile now sits under the map on the Tracking view, ...
+```
+
+`changelog` is `app` or `transponder`, and `version` must match an entry in that changelog. The body
+is the message exactly as Discord shows it, in Discord's markdown: a short bold heading saying what
+pilots get, without the version, then a short description. Don't write the closing line: the script
+appends `Changes were introduced in [v<version>](https://mypreflight.io/changelog/<changelog>/?version=<version>), see it in action on [MyPreflight](https://app.mypreflight.io)!`
+(a Transponder post points at the Transponder page instead), and the whole message, closing line
+included, must fit Discord's 2,000 characters. The check fails on a heading that isn't bold or
+names a version. Every post goes out with
+embeds suppressed, so links show no preview card while the attached images still do, and it pings
+nobody.
+
+A post covers what a pilot can now do, not one changelog entry: one release can be one post with
+several slides, and small fixes get none. It goes in the landing PR of the last changelog entry it
+covers. The images are the 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1.
+
+**Merging is publishing.** `scripts/discord.mjs` does both halves:
+
+- `npm run discord:check` (the `discord` job in `integrate.yml`) checks every folder and writes the
+  message that will go out to the job summary. Read it there before you merge.
+- After a successful deploy of `main`, `announce.yml` runs `node scripts/discord.mjs post`. It first
+  asks Discord for the webhook's details, so a wrong or missing secret fails the run even when there
+  is nothing to post. Then, for each
+  folder without a `discord/<folder>` tag, oldest first, it checks that the product's GitHub release
+  for `version` exists, pushes the tag, then posts the text and images through the webhook in the
+  `DISCORD_RELEASES_WEBHOOK_URL` secret. If Discord refuses the post, it deletes the tag again and the
+  job fails. A missing release fails the job too and leaves the folder for the next run.
+
+The tags are the record of what was posted, so a re-run, a cancelled deploy or a later push never
+posts twice. Editing a posted folder changes nothing in Discord, and the check fails if you try; fix
+the message in Discord by hand. To post one again, delete its tag
+(`git push origin :refs/tags/discord/<folder>`) and run `announce` from the Actions tab.
+
+The secret lives in the `discord` environment, which only `main` can use, so no PR run can read it.
+The webhook's name and avatar are set in Discord, not here.
 
 ## Code style
 

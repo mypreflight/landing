@@ -1,5 +1,5 @@
 ---
-title: "See every passenger on the PIL, with the seat map beside the list"
+title: "See every passenger on the PIL, beside the seat map"
 date: 2026-12-04T21:00:00Z
 version: "2.144.0"
 area: "Briefing"

@@ -1,6 +1,6 @@
 ---
 title: "See your passengers by class and what changed at the gate"
-date: 2026-12-05T17:20:00Z
+date: 2026-12-05T17:43:34Z
 version: "2.148.0"
 area: "Briefing"
 summary: "The Passengers card on the Preflight briefing leads with the total and gives every class a tile with its count, share and seat. It reads the preliminary or the final loadsheet, and on the final every figure shows how far it moved. On a freighter it counts supernumeraries."

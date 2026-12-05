@@ -1,6 +1,6 @@
 ---
 title: "Leave Tracking open and the map clears itself"
-date: 2026-12-05T12:00:00Z
+date: 2026-12-05T10:38:50Z
 version: "2.145.0"
 area: "Flight tracking"
 summary: "Left alone for 15 seconds anywhere but a phone, the Tracking view slides its cards off the map. The vertical profile goes in any phase, and in cruise the flight and phase cards go too, while a diversion banner stays. Move the mouse, tap or press a key and they slide back."

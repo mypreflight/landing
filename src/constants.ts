@@ -278,7 +278,7 @@ export const TRANSPONDER = {
   checksumNote: "SHA-256 on every GitHub release",
   sourceLabel: "Read the source",
   consoleLabel:
-    "The Transponder's dashboard during boarding at Boston, gate B30. 1 Crew: Rick Doe. 2 Current service: AAL4908 from BOS to PHL, a B77W registered N720AN. 3 Transponder: simulator connected, squawk 2000, MODE C, last report 12:41:10Z. 4 Comms: Discord connected, presence on, Boarding, takeoff at 13:15 UTC. 5 Status: ADS-B, tracker and Transponder all OK. 6 Ground: catering done, refueling 9840 kg loaded, boarding 112 of 296 passengers, jetway docked.",
+    "The Transponder's dashboard during boarding at Boston, gate B30. 1 Crew: Rick Doe. 2 Current service: AAL4908 from BOS to PHL, a B77W registered N720AN. 3 Transponder: simulator connected, squawk 2000, MODE C, last report 12:41:10z. 4 Comms: Discord connected, presence on, Boarding, takeoff at 13:15 UTC. 5 Status: ADS-B, tracker and Transponder all OK. 6 Ground: catering done, refueling 9840 kg loaded, boarding 112 of 296 passengers, jetway docked.",
   calloutsLabel: "What each box does",
   callouts: [
     {
@@ -424,7 +424,7 @@ export const TRANSPONDER = {
         title: "Discord rich presence",
         body: "With rich presence on, box 4 sets your Discord activity to your route and phase, so friends can see the flight you're on. It's off until you turn it on in MyPreflight, because it shows others what you're flying.",
         consoleLabel:
-          "Boxes 3 and 4. Transponder: simulator connected, callsign AAL4908, squawk 2000, MODE C, last report 12:41:10Z. Comms: Discord connected, presence on, Boston (BOS) to Philadelphia (PHL), Boarding, takeoff at 13:15 UTC.",
+          "Boxes 3 and 4. Transponder: simulator connected, callsign AAL4908, squawk 2000, MODE C, last report 12:41:10z. Comms: Discord connected, presence on, Boston (BOS) to Philadelphia (PHL), Boarding, takeoff at 13:15 UTC.",
       },
     ],
   },

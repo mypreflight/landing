@@ -28,6 +28,6 @@ figures:
 footnote: "The dialog was opened for the shot and closed with Keep flight."
 ---
 
-Until now a flight you couldn't finish, after a simulator crash or with the wrong plan imported, stayed on as your current flight. Cancelling it ends the flight where it is: the aircraft and you are back at the departure airport, and only you and Operations see why.
+Until now a flight you couldn't finish, after a simulator crash or with the wrong plan imported, stayed on as your current flight. Cancelling ends it at once: the aircraft and you are back at the departure airport, and only you and Operations see why.
 
 Flights left behind now settle themselves too. One checked in but not boarded within 24 hours is cancelled as "Not boarded within 24 hours", and one left between boarding and landing is cancelled as "Left unfinished" about 24 hours after its scheduled on-block. One that landed but never reached the stand is closed 24 hours after anyone last did something on it, with the aircraft and you at the airport it landed at, and with no block time it counts towards no statistics, passport stamp or postcard.

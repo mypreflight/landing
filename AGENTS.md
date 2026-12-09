@@ -161,7 +161,7 @@ The font is redistributed under the SIL Open Font License, so `public/fonts/OFL.
 alongside it. Do not swap in a system font stack: the app sets `--font-sans: "Noto Sans"` and the
 two must match.
 
-The Transponder's console is set in `public/fonts/console-mono.woff2` (`--font-console`), a 6.8 KB
+The Transponder's console is set in `public/fonts/console-mono.woff2` (`--font-console`), a 6.9 KB
 subset of Cascadia Mono, the Windows Terminal default, instanced at weight 400 and cut to printable
 ASCII plus the box-drawing and status glyphs the dashboard draws. Cascadia's OFL reserves the name
 "Cascadia Code", so the subset is renamed "MyPreflight Console Mono" and ships with
@@ -209,10 +209,12 @@ stay so old links and feed subscriptions keep working. All of them are built by
 `/transponder` is the Transponder's download page, the one the knowledge base's launch checklist
 asks for. Its copy lives in the `TRANSPONDER` constant. It opens on the Transponder's real
 dashboard, drawn as live text by `Console.astro`, with the download on the console's title bar and
-six callouts keyed to the dashboard's own numbered boxes. Pointing at or focusing a callout rings
-its box, and pointing at a box lights its callout: plain CSS `:has()` rules at the end of
-`global.css`, positioned in `ch` and line-height units from the boxes `consoleBoxes()` finds in the
-frame. Each callout links to the section that explains it.
+six numbered callouts, each naming the part of the dashboard it explains (its `region`): the header
+line, the status line, the XPNDR, FLIGHT and GROUND boxes, and the key row. The dashboard draws no
+numbers of its own. Pointing at or focusing a callout rings its part, and pointing at a part lights its
+callout: plain CSS `:has()` rules at the end of `global.css`, positioned in `ch` and line-height units
+from the regions `consoleBoxes()` finds in the frame, the boxes by their titles and the three lines by
+what they hold. Each callout links to the section that explains it.
 
 Every console on the page renders at one 12 px cap (`console-compact`), sized to its own columns
 (`natural`), and reads as a physical screen: a pixel grille multiplied over it
@@ -226,16 +228,22 @@ console is off screen. Reduced motion drops the row paint and the band.
 From `lg` up the hero console is tilted slightly in 3D (`console-tilt`), at the user's request and
 against the knowledge base's flat-surface rule; it turns flat while the pointer or keyboard focus is
 in the console stage, because a 3D transform softens text and the Download button sits on it. Keep
-the angle small. The GSX and Discord excerpts are full-width rows of the frame (`bandOf()`), so both
-render at the same width and box 4 keeps box 3 beside it, as on Windows.
+the angle small. The GSX and Discord excerpts are the GROUND and FLIGHT boxes, the Flight box
+because it shows what Discord shows. Both are full-width rows of the frame (`bandOf()`), so they
+render at the same width. The simple view section shows the simple view (`v`), trimmed to its width,
+beside its copy.
 
 The console is not a screenshot. `src/data/transponder-console.json` holds the output of the
-1.5.4 release's own `renderFrame()` (and its sign-in screen), stored as rows of styled runs, and
-the page renders it in the Campbell palette Windows Terminal uses by default. The console stays
+1.10.0 release's own `renderFrame()`, the full dashboard and the simple view, and the 1.5.4
+release's sign-in screen, stored as rows of styled runs. The page renders it in the Campbell palette
+Windows Terminal uses by default. A run's style is its tokens: `b` bold, `d` faint, `g` green, `k`
+bright cyan, `y` grey, and `r` reverse video, which so far only the green `MODE C` badge uses
+(`r g`); give a new combination its CSS rule before storing a frame that uses it. The console stays
 black in both themes, as it is on Windows. Refresh the frame when a release changes the dashboard:
 build a `StatusRegistry` from that release tag the way its `src/presentation/tui/preview.ts` does,
-with the seeded pilot and AAL4908 boarding at Boston gate B30 with GSX running (so all six boxes
-show), render it at 88 columns, and store the runs. Never edit a run by hand.
+with the seeded pilot and AAL4908 boarding at Boston gate B30 with GSX running (so the GROUND box
+shows). Render the dashboard at 88 columns and the simple view at 56, both with no terminal height
+(`rows: null`), so the frame holds only what it draws, and store the runs. Never edit a run by hand.
 
 The Download button links to GitHub's latest-release download, so it always serves the newest
 build; the version printed beside it is the newest Transponder changelog entry's. The file size

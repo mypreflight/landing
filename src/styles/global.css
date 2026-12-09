@@ -695,6 +695,11 @@ input:focus-visible + .compare-option {
   color: #767676;
 }
 
+.console-r.console-g {
+  background: #13a10e;
+  color: #0c0c0c;
+}
+
 .console ::selection {
   background: rgb(104 117 245 / 0.45);
   color: #ffffff;

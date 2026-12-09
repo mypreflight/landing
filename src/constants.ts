@@ -432,7 +432,7 @@ export const TRANSPONDER = {
       {
         region: "ground",
         title: "GSX Pro",
-        body: "While GSX works your aircraft, the Ground box shows the stand and each service: passengers aboard, bags, holds and fuel, with a bar for whatever is furthest behind. Turn on the GSX integration on your account page, and requesting boarding in GSX starts boarding in MyPreflight, while deboarding starts and then finishes offboarding. Nothing is ever sent to GSX.",
+        body: "While GSX works your aircraft, the Ground box shows the stand and each service: passengers aboard, bags, holds and fuel, with a bar on boarding and cargo that follows whichever is furthest behind. Turn on the GSX integration on your account page, and requesting boarding in GSX starts boarding in MyPreflight, while deboarding starts and then finishes offboarding. Nothing is ever sent to GSX.",
         consoleLabel:
           "The Ground box at KBOS gate B30: catering done, refueling running with 9840 kg loaded, boarding running with 112 of 296 passengers aboard and bags at 40%, jetway done and docked.",
       },

@@ -5,7 +5,7 @@ import { getChangelog, pagePath } from "../lib/changelog";
 export const GET: APIRoute = async ({ site }) => {
   const [latest] = await getChangelog("transponder");
   const version = latest?.data.version;
-  const { callouts, modes, setup, footprint, integrations, closing } = TRANSPONDER;
+  const { callouts, modes, views, setup, footprint, integrations, closing } = TRANSPONDER;
   const changelog = new URL(pagePath("transponder", 1), site).href;
 
   const blocks: string[] = [
@@ -20,6 +20,8 @@ export const GET: APIRoute = async ({ site }) => {
     modes.lead,
     modes.phases.map((phase) => `- **${phase.label}**, ${phase.mode}: ${phase.sent}`).join("\n"),
     modes.note,
+    `## ${views.heading}`,
+    views.lead,
     `## ${setup.heading}`,
     setup.lead,
     setup.steps.map((step, index) => `${index + 1}. **${step.title}**: ${step.detail}`).join("\n"),

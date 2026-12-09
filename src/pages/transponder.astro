@@ -6,13 +6,14 @@ import TransponderModes from "../components/TransponderModes.astro";
 import { TRANSPONDER, TRANSPONDER_SOURCE_URL } from "../constants";
 import Layout from "../layouts/Layout.astro";
 import { getChangelog, pagePath, typeset } from "../lib/changelog";
-import { bandOf, CONSOLE_FRAMES, consoleBoxes, cropFrame, trimFrame } from "../lib/console";
+import { bandOf, boxOf, CONSOLE_FRAMES, cropFrame, trimFrame } from "../lib/console";
 
-const { dashboard, signIn } = CONSOLE_FRAMES;
+const { dashboard, simple, signIn } = CONSOLE_FRAMES;
 const [latest] = await getChangelog("transponder");
 const version = latest?.data.version ?? dashboard.version;
 const links = Object.fromEntries(TRANSPONDER.callouts.map((callout) => [callout.key, callout.href]));
-const { modes, setup, footprint, integrations, closing } = TRANSPONDER;
+const boxes = TRANSPONDER.callouts.map((callout) => ({ ...boxOf(dashboard, callout.region), key: callout.key }));
+const { modes, views, setup, footprint, integrations, closing } = TRANSPONDER;
 const specLine = [version, TRANSPONDER.size, TRANSPONDER.platform].join(" · ");
 
 const textLink =
@@ -39,7 +40,7 @@ const textLink =
             <Console
               frame={dashboard}
               label={TRANSPONDER.consoleLabel}
-              boxes={consoleBoxes(dashboard)}
+              boxes={boxes}
               links={links}
               natural
               animated
@@ -97,6 +98,10 @@ const textLink =
 
     <Section id={modes.id} eyebrow={modes.eyebrow} heading={modes.heading} lead={typeset(modes.lead)} wide>
       <TransponderModes />
+    </Section>
+
+    <Section id={views.id} eyebrow={views.eyebrow} heading={views.heading} lead={typeset(views.lead)}>
+      <Console frame={trimFrame(simple)} label={views.consoleLabel} natural class="console-compact" />
     </Section>
 
     <Section id={setup.id} eyebrow={setup.eyebrow} heading={setup.heading} lead={typeset(setup.lead)} wide>
@@ -196,7 +201,7 @@ const textLink =
           integrations.items.map((item) => (
             <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
               <Console
-                frame={cropFrame(dashboard, bandOf(dashboard, item.key))}
+                frame={cropFrame(dashboard, bandOf(dashboard, item.region))}
                 label={item.consoleLabel}
                 natural
                 class="console-compact lg:shrink-0"

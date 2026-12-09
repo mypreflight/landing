@@ -266,7 +266,7 @@ export const TRANSPONDER = {
   description:
     "Download the Transponder, the small Windows app that reports your aircraft from Microsoft Flight Simulator 2024 to MyPreflight and switches itself on at boarding and off at the gate.",
   heading: "The window you leave open beside the sim.",
-  lead: "Six boxes, one job each. The Transponder reads your aircraft from Microsoft Flight Simulator 2024, reports it to MyPreflight, and switches itself on and off with your flight.",
+  lead: "One window you read at a glance. The Transponder reads your aircraft from Microsoft Flight Simulator 2024, reports it to MyPreflight, and switches itself on and off with your flight.",
   file: "mypreflight-transponder.exe",
   size: "110 MB",
   platform: "Windows 10 and 11",
@@ -278,44 +278,52 @@ export const TRANSPONDER = {
   checksumNote: "SHA-256 on every GitHub release",
   sourceLabel: "Read the source",
   consoleLabel:
-    "The Transponder's dashboard during boarding at Boston, gate B30. 1 Crew: Rick Doe. 2 Current service: AAL4908 from BOS to PHL, a B77W registered N720AN. 3 Transponder: simulator connected, squawk 2000, MODE C, last report 12:41:10z. 4 Comms: Discord connected, presence on, Boarding, takeoff at 13:15 UTC. 5 Status: ADS-B, tracker and Transponder all OK. 6 Ground: catering done, refueling 9840 kg loaded, boarding 112 of 296 passengers, jetway docked.",
-  calloutsLabel: "What each box does",
+    "The Transponder's dashboard during boarding at Boston, gate B30. Signed in as Rick Doe, version 1.10.0. The simulator, the tracker 3.108.0, the ADS-B receiver 1.2.9 and Discord all connected, presence on. Transponder: callsign AAL4908, squawk 2000, MODE C, tail N720AN, 0 kt, last report 12:41:10z. Flight: AAL4908 from BOS to PHL, a B77W registered N720AN, with Discord showing Boston (BOS) to Philadelphia (PHL), Boarding, takeoff at 13:15 UTC. Ground at KBOS gate B30: catering done, refueling running with 9840 kg loaded, boarding running with 112 of 296 passengers and bags at 40%, jetway done and docked. Keys along the bottom.",
+  calloutsLabel: "What each part does",
   callouts: [
     {
       key: "1",
+      region: "header",
       title: "Who is signed in",
       detail: "You approve a short code in your browser once. No password is typed here.",
       href: "#setup",
     },
     {
       key: "2",
-      title: "Your current flight",
-      detail: "Callsign, route and aircraft, read from the flight you started in MyPreflight.",
-      href: "#setup",
+      region: "links",
+      title: "Everything it talks to",
+      detail:
+        "The simulator, MyPreflight, the ADS-B receiver and Discord, each with a state you can read without colour.",
+      href: "#footprint",
     },
     {
       key: "3",
+      region: "xpndr",
       title: "The transponder itself",
-      detail: "MODE C from boarding, standby again from on-block.",
+      detail: "Callsign, squawk, mode and tail, like the real one. MODE C from boarding, standby again from on-block.",
       href: "#modes",
     },
     {
       key: "4",
-      title: "Discord rich presence",
-      detail: "Your route and phase as your Discord activity, once you turn it on.",
+      region: "flight",
+      title: "Your current flight",
+      detail:
+        "Callsign, route and aircraft from the flight you started in MyPreflight, and your Discord activity once you turn it on.",
       href: "#integrations",
     },
     {
       key: "5",
-      title: "Services and updates",
-      detail: "Both MyPreflight services checked, and a new version one key away.",
-      href: "#footprint",
-    },
-    {
-      key: "6",
+      region: "ground",
       title: "GSX ground services",
       detail: "The turnaround, shown while GSX Pro works your aircraft.",
       href: "#integrations",
+    },
+    {
+      key: "6",
+      region: "keys",
+      title: "One key for everything",
+      detail: "Always on the bottom row. Press v for the simple view.",
+      href: "#views",
     },
   ],
   modes: {
@@ -338,6 +346,14 @@ export const TRANSPONDER = {
       { label: "Offboarding", mode: "STBY", sent: "Nothing", weight: 1 },
     ],
     note: "Start it mid-flight and it arms straight away. In between, press t to switch it by hand; it stays where you put it until the flight reaches the next edge.",
+  },
+  views: {
+    id: "views",
+    eyebrow: "Simple view",
+    heading: "Press v and it shows only what a transponder shows.",
+    lead: "Callsign, squawk, mode and tail, and nothing else until there's something for you to do, such as a code to approve or a fault to fix. Press v again for the full dashboard. The Transponder opens on whichever you used last.",
+    consoleLabel:
+      "The Transponder's simple view: callsign AAL4908, squawk 2000, MODE C and tail N720AN under the MyPreflight wordmark and version 1.10.0, with the keys below.",
   },
   setup: {
     id: "setup",
@@ -385,7 +401,7 @@ export const TRANSPONDER = {
       {
         term: "Writes",
         value:
-          "Only into its own folder: your session, encrypted with Windows DPAPI, and a log capped at 5 MB plus one older copy",
+          "Only into its own folder: your session, encrypted with Windows DPAPI, a log capped at 5 MB plus one older copy, any debug log you record, and an empty marker if you choose the simple view",
       },
       { term: "Uninstall", value: "Delete its folder" },
       {
@@ -402,7 +418,8 @@ export const TRANSPONDER = {
       { key: "t", action: "Switch between MODE C and STBY by hand" },
       { key: "c", action: "Transmit under a callsign you type" },
       { key: "r", action: "Read the current flight again" },
-      { key: "d", action: "Show the log" },
+      { key: "d", action: "Record everything it logs to a file for a bug report" },
+      { key: "v", action: "Switch between the full dashboard and the simple view" },
       { key: "u", action: "Save a newer release to Downloads" },
     ],
   },
@@ -410,21 +427,21 @@ export const TRANSPONDER = {
     id: "integrations",
     eyebrow: "GSX and Discord",
     heading: "GSX and Discord join in when you use them.",
-    lead: "Neither is needed. Without GSX Pro, box 6 never appears, and rich presence stays off until you turn it on.",
+    lead: "Neither is needed. Without GSX Pro, the Ground box never appears, and rich presence stays off until you turn it on.",
     items: [
       {
-        key: "6",
+        region: "ground",
         title: "GSX Pro",
-        body: "While GSX works your aircraft, box 6 shows the stand and each service: passengers aboard, bags, holds and fuel. Turn on the GSX integration on your account page, and requesting boarding in GSX starts boarding in MyPreflight, while deboarding starts and then finishes offboarding. Nothing is ever sent to GSX.",
+        body: "While GSX works your aircraft, the Ground box shows the stand and each service: passengers aboard, bags, holds and fuel, with a bar for whatever is furthest behind. Turn on the GSX integration on your account page, and requesting boarding in GSX starts boarding in MyPreflight, while deboarding starts and then finishes offboarding. Nothing is ever sent to GSX.",
         consoleLabel:
-          "Box 6, Ground, at Boston gate B30: catering done, refueling running with 9840 kg loaded, boarding running with 112 of 296 passengers aboard and bags at 40%, jetway done and docked.",
+          "The Ground box at KBOS gate B30: catering done, refueling running with 9840 kg loaded, boarding running with 112 of 296 passengers aboard and bags at 40%, jetway done and docked.",
       },
       {
-        key: "4",
+        region: "flight",
         title: "Discord rich presence",
-        body: "With rich presence on, box 4 sets your Discord activity to your route and phase, so friends can see the flight you're on. It's off until you turn it on in MyPreflight, because it shows others what you're flying.",
+        body: "With rich presence on, the Transponder sets your Discord activity to your route and phase, so friends can see the flight you're on, and the Flight box shows what it says. It's off until you turn it on in MyPreflight, because it shows others what you're flying.",
         consoleLabel:
-          "Boxes 3 and 4. Transponder: simulator connected, callsign AAL4908, squawk 2000, MODE C, last report 12:41:10z. Comms: Discord connected, presence on, Boston (BOS) to Philadelphia (PHL), Boarding, takeoff at 13:15 UTC.",
+          "The Flight box: AAL4908 from BOS to PHL, a B77W registered N720AN, with Discord showing Boston (BOS) to Philadelphia (PHL), Boarding, takeoff at 13:15 UTC.",
       },
     ],
   },

@@ -16,20 +16,33 @@ export interface ConsoleBox {
   height: number;
 }
 
-export const CONSOLE_FRAMES = frames as unknown as Record<"dashboard" | "signIn", ConsoleFrame>;
+export type ConsoleRegion = "header" | "links" | "xpndr" | "flight" | "ground" | "keys";
+
+export const CONSOLE_FRAMES = frames as unknown as Record<"dashboard" | "simple" | "signIn", ConsoleFrame>;
 
 const rowText = (row: ConsoleRun[]): string => row.map(([text]) => text).join("");
 
+const lineOf = (lines: string[], key: ConsoleRegion, pattern: RegExp, columns: number): ConsoleBox[] => {
+  const row = lines.findIndex((line) => pattern.test(line));
+  return row < 0 ? [] : [{ key, row, column: 0, width: columns, height: 1 }];
+};
+
 export const consoleBoxes = (frame: ConsoleFrame): ConsoleBox[] => {
   const lines = frame.rows.map(rowText);
-  return lines.flatMap((line, row) =>
-    [...line.matchAll(/╭─ (\d) /g)].map((match) => {
+  const boxes = lines.flatMap((line, row) =>
+    [...line.matchAll(/╭─ ([A-Z]+) /g)].map((match) => {
       const column = match.index ?? 0;
       const right = line.indexOf("╮", column);
       const bottom = lines.findIndex((candidate, index) => index > row && candidate[column] === "╰");
-      return { key: match[1], row, column, width: right - column + 1, height: bottom - row + 1 };
+      return { key: match[1].toLowerCase(), row, column, width: right - column + 1, height: bottom - row + 1 };
     }),
   );
+  return [
+    ...lineOf(lines, "header", /MYPREFLIGHT/, frame.columns),
+    ...lineOf(lines, "links", /^\s+\S sim /, frame.columns),
+    ...boxes,
+    ...lineOf(lines, "keys", /\[s\]/, frame.columns),
+  ];
 };
 
 const sliceRun = ([text, style]: ConsoleRun, from: number, to: number): ConsoleRun | null => {
@@ -57,13 +70,13 @@ export const trimFrame = (frame: ConsoleFrame): ConsoleFrame => ({
   columns: Math.max(...frame.rows.map((row) => rowText(row).trimEnd().length)),
 });
 
-export const boxOf = (frame: ConsoleFrame, key: string): ConsoleBox => {
+export const boxOf = (frame: ConsoleFrame, key: ConsoleRegion): ConsoleBox => {
   const box = consoleBoxes(frame).find((candidate) => candidate.key === key);
-  if (!box) throw new Error(`The console frame has no box ${key}.`);
+  if (!box) throw new Error(`The console frame has no ${key} region.`);
   return box;
 };
 
-export const bandOf = (frame: ConsoleFrame, key: string): ConsoleBox => ({
+export const bandOf = (frame: ConsoleFrame, key: ConsoleRegion): ConsoleBox => ({
   ...boxOf(frame, key),
   column: 0,
   width: frame.columns,

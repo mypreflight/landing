@@ -19,4 +19,4 @@ figures:
       caption: "Press v for the simple view, and again for the full dashboard."
 ---
 
-Until now the readings you glance at in flight were spread over six numbered boxes, between connection details and brackets, and an open log could outshine all of them. The log now fills whatever room the window has left and shows the time and the source of each line instead of a full timestamp, and the GSX turnaround gets a bar for whatever is furthest behind. The simple view stays out of the way without hiding anything you have to act on: a sign-in code or a fault still appears under the four readings.
+Until now the readings you glance at in flight were spread over six numbered boxes, between connection details and brackets, and an open log could outshine all of them. The log now fills whatever room the window has left and shows the time and the source of each line instead of a full timestamp, and boarding and cargo in the GSX turnaround get a bar that follows whatever is furthest behind. The simple view stays out of the way without hiding anything you have to act on: a sign-in code or a fault still appears under the four readings.

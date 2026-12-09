@@ -1,6 +1,6 @@
 ---
 title: "Start the Transponder from a shortcut on your desktop"
-date: 2026-12-09T14:00:00Z
+date: 2026-12-09T14:06:45Z
 version: "1.8.0"
 area: "App"
 summary: "The first time it starts, the Transponder puts a MyPreflight Transponder shortcut on your desktop, and from then on keeps it on the newest version you've started. It also has an icon of its own: the MyPreflight wing inside the rings of a transponder reply."

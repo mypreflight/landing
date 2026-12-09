@@ -253,7 +253,7 @@ export const CHANGELOGS = {
     lead: "The Transponder is the small Windows app that sends your position from the simulator to MyPreflight. Here's every release you'll notice, newest first, and wherever the console changed, you can flip between how it looked before and after.",
     releasesUrl: TRANSPONDER_RELEASES_URL,
     versionExample: "1.5.4",
-    areas: ["Tracking", "Dashboard", "GSX", "Account"],
+    areas: ["Tracking", "Dashboard", "GSX", "Account", "App"],
   },
 } as const;
 

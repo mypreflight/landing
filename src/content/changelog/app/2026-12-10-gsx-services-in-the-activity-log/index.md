@@ -13,7 +13,7 @@ figures:
     after:
       light: ./after-light.avif
       dark: ./after-dark.avif
-      alt: "The same log with the services in between: Refuelling finished at 12:36Z and Catering finished at 12:34Z, Catering started, Refuelling started, Catering requested and Refuelling requested, each noted World Fuel Services or Gate Gourmet, reported by GSX, then Jetway finished and Jetway requested, reported by GSX."
+      alt: "The same log with the services in between: Refuelling finished at 12:36Z and Catering finished at 12:34Z, Catering started, Refuelling started, Catering requested and Refuelling requested, each noted World Fuel Services or Gate Gourmet, reported by GSX, then Jetway finished at 12:12Z, reported by GSX."
       caption: "Each service gets its own line under your name, with the company GSX named and a note that GSX reported it."
 ---
 

@@ -12,4 +12,4 @@ While your flight is checked in or boarding, MyPreflight checks SimBrief every t
 - **Kept**: scheduled times, crew, parking stands, and runways SimBrief left alone.
 - **After boarding finishes**: a plan still waiting can be accepted until off-block, but only the plan applies. The load stays as boarded.
 - **Never offered**: a plan with another departure, destination, aircraft type, registration or airline, or more than 6 hours from the scheduled off-block. That's another flight.
-- **Reject** silences only that release, and the next one is offered again. **Operations** can accept or reject it for the captain.
+- **Reject** silences only that release, and the next one is offered again. **Operations** can accept or reject it for the captain. The activity log shows when each plan was issued, and who decided on it and when.

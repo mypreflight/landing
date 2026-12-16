@@ -8,7 +8,7 @@ figures:
   - after:
       light: ./button-light.avif
       dark: ./button-dark.avif
-      alt: "The Preflight briefing title for LH83, Frankfurt, off-block 09:00Z, with an orange New F-PLN revision available button under it."
+      alt: "The Preflight briefing title for LH83, Frankfurt, off-block 09:00Z, with an orange New F-PLN revision available button beside the title and the off-block time."
       caption: "A newer plan waits under the Preflight briefing's title, for the captain."
   - after:
       light: ./dialog-light.avif
@@ -28,8 +28,8 @@ figures:
   - after:
       light: ./activity-log-light.avif
       dark: ./activity-log-dark.avif
-      alt: "The activity log: Estimated times updated and Preliminary loadsheet updated, each from SimBrief with SimBrief release 2, then F-PLN revision accepted by Alice Doe of Operations, SimBrief release 2."
-      caption: "The activity log names SimBrief and its release on every change the plan made."
+      alt: "The activity log, newest first: Flight plan revision accepted by Alice Doe of Operations at 08:20Z, Preliminary loadsheet updated and Estimated times updated from SimBrief at 08:20Z, and Flight plan revision issued from SimBrief at 08:12Z, each with SimBrief release 2."
+      caption: "The activity log shows when the plan was issued and when it was accepted, with SimBrief and its release on every change."
 footnote: "The dialog was opened for the shot and closed. For the last two shots, Operations accepted the demo flight's newer plan."
 ---
 
@@ -39,4 +39,4 @@ Accepting applies exactly the plan you reviewed, never a later one. The estimate
 
 When a figure on the loadsheet changes, the plan issues a new loadsheet revision, replacing one Operations wrote too, and the dialog says which. The passenger list is drawn again only when the passengers change, and the cargo manifest and NOTOC only when the load does, which now also holds when Operations write the loadsheet. A plan with more passengers than seats is treated as at import: the passengers stop at the seats, and if you refuse such plans in your settings, Accept is off. Once boarding finishes, MyPreflight stops asking SimBrief, and a plan still waiting can be accepted until off-block, but then it brings only the plan: the loadsheet, the passenger list and the cargo stay as boarded.
 
-Reject a plan and only that release is silenced, so the next one SimBrief releases is offered again, and a newer plan always replaces one still waiting. Operations can accept or reject it on the captain's behalf from the flight page. A plan still waiting expires at off-block, or when the flight is cancelled or closed, and flights imported before this release aren't followed.
+Reject a plan and only that release is silenced, so the next one SimBrief releases is offered again, and a newer plan always replaces one still waiting. Operations can accept or reject it on the captain's behalf from the flight page. The activity log shows each plan as Flight plan revision issued, at the time MyPreflight found it, then accepted or rejected, at the time and by whom it was decided. A plan still waiting expires at off-block, or when the flight is cancelled or closed, and flights imported before this release aren't followed.

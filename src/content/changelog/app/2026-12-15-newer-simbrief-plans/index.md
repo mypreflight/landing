@@ -23,8 +23,8 @@ figures:
   - after:
       light: ./fuel-card-light.avif
       dark: ./fuel-card-dark.avif
-      alt: "The captain's Fuel card after Operations accepted the plan: block fuel 51.66 t on the preliminary loadsheet, fuel endurance about 8:54 h, planned landing fuel 12.8 t, final reserve 2.9 t with KBOS as alternate, and Plan issued 08:20Z by SimBrief, confirmed with Operations."
-      caption: "The loadsheet says who confirmed the plan."
+      alt: "The captain's Fuel card after Operations accepted the plan: block fuel 51.66 t on the preliminary loadsheet, fuel endurance about 8:54 h, planned landing fuel 12.8 t, final reserve 2.9 t with KBOS as alternate, and Rev 2, issued on 08:20Z."
+      caption: "The fuel card moves to the loadsheet revision the plan issued."
   - after:
       light: ./activity-log-light.avif
       dark: ./activity-log-dark.avif

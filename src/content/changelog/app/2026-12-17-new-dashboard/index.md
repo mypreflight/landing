@@ -13,7 +13,7 @@ figures:
     after:
       light: ./current-flight-after-light.avif
       dark: ./current-flight-after-dark.avif
-      alt: "Under Good afternoon, Rick, the new Current flight card across the dashboard: the Lufthansa fin and LH102 very large, New York to Frankfurt, New York JFK and Frankfurt Rhein/Main, and D-AIMG in the corner. Then 16:08Z est. on-block, 356 nm flown with 2,991 nm to go, and 2h 58m est. block against 3h 18m scheduled. Over a cloud rule: In cruise, time to arrival 1h 31m, the stages Check-in 12:00Z, Boarding 12:40Z, Taxi out 13:10Z, Cruise with 2h 25m left, Taxi in 15:50Z and Offboarding 16:08Z, then Next step: Report arrival and Manage. A globe rises out of the card's top edge with the route from JFK across the Atlantic to FRA."
+      alt: "Under Good afternoon, Rick, the new Current flight card across the dashboard: the Lufthansa fin and LH102 very large, New York to Frankfurt, New York JFK and Frankfurt Rhein/Main, and D-AIMG in the corner. Then 16:08Z est. on-block, 356 nm flown with 2,991 nm to go, and 2h 58m est. block against 3h 18m scheduled. Over a cloud rule: In cruise, time to arrival 1h 31m, the stages Check-in 12:00Z, Boarding 12:40Z, Taxi out 13:10Z, Cruise estimated at 2h 25m, Taxi in estimated at 15:50Z and Offboarding at 16:08Z, then Next step: Report arrival and Manage. A globe rises out of the card's top edge with the route from JFK across the Atlantic to FRA."
       caption: "The flight number leads, and clicking the globe opens its tracking map."
   - before:
       light: ./dashboard-before-light.avif

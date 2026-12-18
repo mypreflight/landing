@@ -17,6 +17,6 @@ figures:
       caption: "Every flight at once, a month at a time, with its block time and both cities."
 ---
 
-Flight history used to load ten flights at a time, so finding an older trip meant scrolling until it turned up, and the globe drew only the flights the list had loaded. Now the whole logbook is there at once. Type part of a flight number, an airport or a city, accents optional, and the list narrows as you type; pick an airline, and the list and the globe fade to its flights. Each month adds up its flights and block time, and each route on the globe follows the path you flew rather than a straight line between the airports.
+Flight history used to load ten flights at a time, so finding an older trip meant scrolling until it turned up, and the globe drew only the flights the list had loaded. Now the whole logbook is there at once. Type part of a flight number, an airport or a city, accents optional, and the list narrows as you type; pick an airline, and the list and the globe fade to its flights. Each month adds up its flights and block time, and the globe draws the path you flew on every flight in the list, not only the ones loaded so far.
 
 The postcard stamp beside a flight marks the one that first brought you to its city. Cancelled flights no longer sit among the flights you finished.

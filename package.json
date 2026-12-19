@@ -2,7 +2,7 @@
   "name": "landing",
   "author": "mypreflight",
   "type": "module",
-  "version": "1.6.16",
+  "version": "1.6.17",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

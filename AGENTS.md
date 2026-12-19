@@ -380,6 +380,13 @@ A post covers what a pilot can now do, not one changelog entry: one release can 
 several slides, and small fixes get none. It goes in the landing PR of the last changelog entry it
 covers. The images are the 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1.
 
+Each slide stands on a background drawn from what the update delivered, never on the flat page
+colour: the airport with its runways in use for an airport feature, the route or the fuel along it
+for a flight plan, the sky over the city at that hour for a place. A feature with none of its own
+takes the flight or the airport its screenshots show. The background comes from the same seeded
+data as the screenshots, so it shows nothing the app doesn't. The skill's `worlds.js` draws it, and
+the skill says which data feeds each kind.
+
 **Merging is publishing.** `scripts/discord.mjs` does both halves:
 
 - `npm run discord:check` (the `discord` job in `integrate.yml`) checks every folder and writes the

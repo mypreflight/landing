@@ -1,7 +1,7 @@
 ---
 title: "The Airports library starts from where you are"
 date: 2026-12-19T00:48:00Z
-version: "2.167.0"
+version: "2.168.0"
 area: "Airport data"
 summary: "The Airports library opens on your flight's airports, the departure and destination drawn with their runways, then the airports you pinned and the ten airports nearest you: from the airport you're at, or in the air from your aircraft."
 figures:

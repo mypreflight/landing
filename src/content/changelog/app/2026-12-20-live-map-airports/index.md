@@ -1,6 +1,6 @@
 ---
 title: "See airport layouts and the latest arrivals on the live map"
-date: 2026-12-20T19:30:00Z
+date: 2026-12-20T18:28:00Z
 version: "2.172.0"
 area: "Maps"
 summary: "Zoomed in, the live map now outlines every airport in view, and an airport's card can load its runways, terminals, gates and stands onto the map, framing the airfield under a smaller card. While nobody is on a public flight, the panel lists the latest arrivals instead of an empty sky."
@@ -26,8 +26,8 @@ figures:
   - after:
       light: ./stands-light.avif
       dark: ./stands-dark.avif
-      alt: "Close in at Philadelphia: the terminal piers in amber, gates A14, B6, B15, C25, D9 and E15 as amber rings and stands A14AIRBUS, B6, C25, D13 and E15 as dots, each named, and AA4913, N78881, taxiing in at the bottom."
+      alt: "Close in at Philadelphia: the terminal piers in amber, gates A14, B6, C25, D9 and E15 as amber rings and stands A14AIRBUS, B6, B15, C25, D13 and E15 as dots, each named, and AA4913, N78881, taxiing in at the bottom."
     caption: "Zoom in further for every gate and stand by name."
 ---
 
-Until now, zooming in on an airport showed only its point, and its card sat on the airfield you wanted to see. Now each airport in view draws its outline once you're close, and Show runways, gates and stands on its card puts them on the map and frames the airport below the card. They stay drawn after you close the card, until you hide them. The card itself is smaller: the local time sits beside the city, and an airport with no live flights says so in one line. When nobody is on a public flight, the panel lists the eight flights that came on block last, each one click from its flight page.
+Until now, zooming in on an airport showed only its point, with its card on the airfield you wanted to see. The runways, gates and stands you load stay on the map after you close the card, until you hide them. On the card, the local time now sits beside the city, and an airport with no live flights says so in one line. Each of the latest arrivals is one click from its flight page.

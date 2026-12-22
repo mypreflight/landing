@@ -33,7 +33,7 @@ figures:
   - after:
       light: ./chart-warsaw-after-light.avif
       dark: ./chart-warsaw-after-dark.avif
-      alt: "Warsaw's runway 29 close up: yellow chevrons fill its displaced threshold before the maroon 29 288° oval. Runways 11/29 and 15/33, the ATIS's arrival and departure runways, are tinted green, with lengths 2800 m and 3690 m."
+      alt: "Warsaw's runway 29 close up: yellow chevrons fill its displaced threshold before the maroon 29 288° oval. Runways 11/29 and 15/33, the ATIS's arrival and departure runways, are tinted green, with 3690 m along 15/33."
       caption: "A displaced threshold shows its chevrons."
   - after:
       light: ./chart-new-york-after-light.avif
@@ -74,7 +74,17 @@ figures:
       light: ./picker-after-light.avif
       dark: ./picker-after-dark.avif
       alt: "The same picker now: the same list, and a map drawn as the chart, with 04L in orange, maroon ovals, lengths on each runway and steel blue terminals."
-      caption: "The pickers draw the same chart."
+      caption: "The runway picker draws the same chart."
+  - before:
+      light: ./stand-picker-before-light.avif
+      dark: ./stand-picker-before-dark.avif
+      alt: "Select parking stand for AA4908 before: the stands listed from B22 to B26, with B26, Gate, No air bridge, selected, beside a map of Terminal B in amber with each stand as a green dot and B26 filled."
+      caption: "Stands were dots around an amber terminal."
+    after:
+      light: ./stand-picker-after-light.avif
+      dark: ./stand-picker-after-dark.avif
+      alt: "The same stand picker now: the same list, and a map with Terminal B in steel blue, each stand named on a light patch and B26 in indigo."
+      caption: "Stands are their names, and the one you pick is indigo."
   - before:
       light: ./operations-before-light.avif
       dark: ./operations-before-dark.avif
@@ -98,7 +108,7 @@ figures:
   - before:
       light: ./library-before-light.avif
       dark: ./library-before-dark.avif
-      alt: "Boston Logan Intl in the Airports library before: the METAR and TAF in two boxes, then the Runways, Terminals, Parking stands, Gates and NOTAMs tabs listing 04L/22R, 04R/22L, 09/27 and 14/32, beside an Airport area and runways map with indigo plates."
+      alt: "Boston Logan Intl in the Airports library before: the METAR and TAF in two boxes, then the Runways, Terminals, Parking stands, Gates and NOTAMs tabs listing 04L/22R, 04R/22L, 09/27 and 14/32, beside an Airport area and runways map with grey runways and dark designator plates."
       caption: "Raw reports, then the tabs and a map."
     after:
       light: ./library-after-light.avif
@@ -110,9 +120,9 @@ figures:
       dark: ./library-tabs-after-dark.avif
       alt: "Further down the same page: the Runways, Terminals, Parking stands and Gates tabs, with wind components from the METAR, 210° 9 kt, and arrivals and departures from ATIS D, 04R marked ATIS D ARR and 09 ATIS D DEP, beside the chart with 04L in orange and 04R and 09 in green."
       caption: "Below, the tabs sit beside the chart."
-footnote: "The runway picker was opened for the shot and closed without setting a runway."
+footnote: "The runway and stand pickers were opened for the shots and closed without setting anything."
 ---
 
-Your pins used to sit in the side menu, the bar under the view showed only on the flight page, and a card took you away to the Airports library. The drawer opens where you are instead, so the departure and an alternate are one click apart, and Escape or a click on the dimmed page puts it away. Every pinned airport loads ahead, so its weather is there when you open it, though an airport none of your flights uses shows its last stored reports, with their age.
+Your pins used to sit in the side menu, the bar under the view showed only on the flight page, and a card took you away to the Airports library. The drawer opens where you are instead, so the departure and an alternate are one click apart, and Escape or a click on the dimmed page puts it away. Every pinned airport loads ahead, so its weather is there when you open it, though an airport no active flight uses shows its last stored reports, with their age.
 
 The chart reads the ATIS: a runway it puts in use is outlined and tinted green, your own runway orange, or a stronger green when the ATIS gives it to you for the same use, and a runway it calls closed is outlined red. Each runway end carries its designator and course, the way an airport chart labels it, in an oval that is green when the ATIS uses the runway, maroon when it doesn't and grey at an airport without an ATIS. Open a runway end or a stand to see what's recorded about it and, at your departure or destination, set it for your flight. The tracking globe, the runway and stand pickers, Operations' airport layout, the live map and the Airports library all draw this chart.

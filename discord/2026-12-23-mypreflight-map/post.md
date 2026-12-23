@@ -1,6 +1,6 @@
 ---
 changelog: app
-version: "2.178.0"
+version: "2.179.0"
 ---
 
 **Find your way on the ground with MyPreflight Map!**

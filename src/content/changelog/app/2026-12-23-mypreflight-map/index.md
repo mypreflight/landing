@@ -1,7 +1,7 @@
 ---
 title: "Find your way on the ground with MyPreflight Map"
 date: 2026-12-23T18:30:00Z
-version: "2.178.0"
+version: "2.179.0"
 area: "Maps"
 summary: "Airport maps now draw the whole airport: named taxiways, holding positions, aprons, stand lines and lights, with more detail as you zoom in. An airport's page is its map, the stand and runway pickers use it too, and Tracking can draw it under your aircraft."
 figures:

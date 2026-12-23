@@ -8,12 +8,12 @@ figures:
   - before:
       light: ./airport-before-light.avif
       dark: ./airport-before-dark.avif
-      alt: "Philadelphia on the live map before, asked for from its card: four runways with square red designators and eleven terminals inside an indigo outline, with nothing between them. AA4913 is taxiing in."
+      alt: "Philadelphia on the live map before: four runways with square red designators and eleven terminals inside an indigo outline, with nothing between them. AA4913 is taxiing in."
       caption: "Runways and terminals, with nothing between them."
     after:
       light: ./airport-after-light.avif
       dark: ./airport-after-dark.avif
-      alt: "The same view now: taxiways with letters such as J, K, S and Z, aprons, buildings, control towers and approach lights around the runways and terminals, with AA4913 on top of them and the airport's card above."
+      alt: "The same view now: taxiways with letters such as J, K, S and Z, aprons, buildings, control towers and approach lights around the runways and terminals, with AA4913 on top of them."
       caption: "Philadelphia with its taxiways, and AA4913 taxiing in on top."
   - before:
       light: ./close-before-light.avif

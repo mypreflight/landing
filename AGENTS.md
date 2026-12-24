@@ -23,8 +23,8 @@ site only. The product is flagged as in development in the hero, with launch sch
 2026.
 
 Routes: the marketing page at `/`, the Transponder's download page at `/transponder` (see
-"Transponder page" below), `/privacy`, `/terms`, two changelogs at `/changelog/app` and
-`/changelog/transponder` with one page per entry (see "Changelog" below), a `404`, and the generated
+"Transponder page" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,
+`/changelog/maps` and `/changelog/transponder` with one page per entry (see "Changelog" below), a `404`, and the generated
 text routes covered under "Machine-readable copies". There is no other page.
 
 - **Framework**: Astro 7, static output, **no UI framework** — no React, no islands. Interactivity
@@ -204,7 +204,7 @@ Transponder page, built from the `TRANSPONDER` constant and also listed in `llms
 
 Each changelog has two more: `/changelog/<product>.md` (`src/pages/changelog/[product].md.ts`), its
 clean-markdown copy listed in `llms.txt`, and `/changelog/<product>/feed.xml`, an Atom feed.
-`/changelog.md` and `/changelog/feed.xml` carry both changelogs together; they predate the split and
+`/changelog.md` and `/changelog/feed.xml` carry every changelog together; they predate the split and
 stay so old links and feed subscriptions keep working. All of them are built by
 `src/lib/changelog-text.ts` from the entries, so adding an entry updates them.
 
@@ -257,24 +257,29 @@ Every fact on the page comes from the Transponder's README and the knowledge bas
 
 ## Changelog
 
-There are two changelogs, one per thing a pilot runs: the web app at `/changelog/app` and the
-Transponder at `/changelog/transponder`. Each lists every change a pilot will notice in it, newest
+There are three changelogs, one per thing a pilot opens: the Tracker app (app.mypreflight.io, the
+mypreflight/app repo) at `/changelog/app`, the Maps app (maps.mypreflight.io, mypreflight/maps-app) at
+`/changelog/maps` and the Transponder at `/changelog/transponder`. "Tracker app" is the web app's name
+here; its key and its address stay `app`, because the app and every Discord post link there. Each lists every change a pilot will notice in it, newest
 first and grouped by UTC day, and each entry has its own page at `/changelog/<product>/<folder>`,
 with links to the entries either side of it in the same changelog. `CHANGELOGS` in
 `src/constants.ts` holds what differs between them: name, paths, lead, release URL and areas. A
-switch under the heading, `ChangelogSwitch.astro`, moves between the two and shows each one's newest
+switch under the heading, `ChangelogSwitch.astro`, moves between them and shows each one's newest
 version.
 
-The changelog used to be the web app's alone, at `/changelog`. `/changelog/` now forwards to
+The changelog used to be the Tracker app's alone, at `/changelog`. `/changelog/` now forwards to
 `/changelog/app/`, keeping the query and the hash, and the entries and pages published before the
 split redirect from their old addresses (`appChangelogBeforeSplit` in `astro.config.mjs`). That list
-is frozen: never add to it.
+is frozen: never add to it. The first two Maps app entries were published in the Tracker app's
+changelog and redirect from there (`mapsEntriesFromAppChangelog`); their Discord posts still say
+`changelog: app`, because a posted folder can't change. That list is frozen too.
 
 **Every shipped feature or noticeable fix gets an entry, in a PR to this repo opened as part of the
-work that ships it.** The app, API and Transponder `AGENTS.md` files point here. Open it as a draft
+work that ships it.** The app, API, Maps app and Transponder `AGENTS.md` files point here. Open it as a draft
 until the code it describes is merged. Only features marked **Live** in the knowledge base's feature
-catalogue get an entry; Partial and Planned ones wait. A change in the app or the API goes in the web
-app changelog, a change in the Transponder in the Transponder's. When one feature ships in both, each
+catalogue get an entry; Partial and Planned ones wait. A change in the app or the API goes in the
+Tracker app changelog, a change in the Maps app in the Maps app's, a change in the Transponder in the
+Transponder's. When one feature ships in more than one, each
 changelog gets an entry for its own side, and each body links to the other.
 
 An entry is a folder in `src/content/changelog/<product>/` named `YYYY-MM-DD-<slug>` after the UTC
@@ -285,7 +290,7 @@ rename one once it's published. `src/content.config.ts` validates the frontmatte
 | :--------- | :----------------------------------------------------------------------------------- |
 | `title`    | A claim in a full sentence, without a full stop at the end, at most 60 characters    |
 | `date`     | The merge time in UTC, e.g. `2026-11-03T10:31:52Z`; it orders entries within a day    |
-| `version`  | The product's version once the change is live: `2.124.0` (app), `1.5.4` (Transponder) |
+| `version`  | The product's own version once live: `2.124.0` (app), `1.4.0` (maps), `1.5.4` (Transponder) |
 | `area`     | One of that changelog's `areas` in `CHANGELOGS`, `src/constants.ts`                  |
 | `summary`  | What changed, for whom, in at most 320 characters                                    |
 | `figures`  | Optional; each has an `after` shot and, when an existing screen changed, a `before` |
@@ -293,8 +298,8 @@ rename one once it's published. `src/content.config.ts` validates the frontmatte
 
 Each entry leads with its version in the left margin, then the date and a "See on GitHub" link to
 that release. The area is a badge under the title. The release link uses the changelog's
-`releasesUrl`; the app and the Transponder both tag releases with the bare version. The hero opens
-with one status line, `ReleaseStatus.astro`: in development, the newest web app entry's version and
+`releasesUrl`; all three products tag releases with the bare version. The hero opens
+with one status line, `ReleaseStatus.astro`: in development, the newest Tracker app entry's version and
 date, and a link to its changelog. It never animates.
 
 The index renders the newest `CHANGELOG.pageSize` entries (five); older ones live on
@@ -303,7 +308,7 @@ works without JavaScript. With it, `ChangelogList.astro` fetches the next page w
 about 1,500 px from the bottom, or on that link, and appends its entries in place. The index also
 carries every version's page number, so a version link to an older entry loads pages until it
 reaches it. The navbar, the footer and the homepage's closing section ("See recent development
-updates") link to the web app changelog.
+updates") link to the Tracker app changelog.
 
 **The version is a contract with each product.** The app links to
 `https://mypreflight.io/changelog/app/?version=<its own version>` (the old `/changelog/?version=`
@@ -313,7 +318,7 @@ version". Any version works, including patch releases without an entry and relea
 last landing build. Each version's first entry also carries a `#v<version>` anchor. For an app
 change, pin the version that PR released (while it is open, the version its `version` check set,
 which moves up if another app PR merges first, so check it again once it merges); for an API change, the app version that was live when it
-shipped; for a Transponder change, the Transponder version that release tagged. Versions must never
+shipped; for a Maps app or Transponder change, the version that release tagged. Versions must never
 go backwards in date order within a changelog; `getChangelog()` fails the build if one does.
 
 A shot has `light`, an optional `dark`, an `alt` describing what the screen shows and an optional
@@ -370,11 +375,11 @@ version: "2.132.0"
 The vertical profile now sits under the map on the Tracking view, ...
 ```
 
-`changelog` is `app` or `transponder`, and `version` must match an entry in that changelog. The body
+`changelog` is `app`, `maps` or `transponder`, and `version` must match an entry in that changelog. The body
 is the message exactly as Discord shows it, in Discord's markdown: a short bold heading saying what
 pilots get, without the version, then a short description. Don't write the closing line: the script
 appends `Changes were introduced in [v<version>](https://mypreflight.io/changelog/<changelog>/?version=<version>), see it in action on [MyPreflight](https://app.mypreflight.io)!`
-(a Transponder post points at the Transponder page instead), and the whole message, closing line
+(a Maps app post points at MyPreflight Maps instead, a Transponder post at the Transponder page), and the whole message, closing line
 included, must fit Discord's 2,000 characters. The check fails on a heading that isn't bold or
 names a version. Every post goes out with
 embeds suppressed, so links show no preview card while the attached images still do, and it pings

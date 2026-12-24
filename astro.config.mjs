@@ -20,11 +20,14 @@ const appChangelogBeforeSplit = [
   "2026-11-03-fuel-reports",
 ];
 
+const mapsEntriesFromAppChangelog = ["2026-12-23-mypreflight-maps", "2026-12-23-maps-zoom-to-open"];
+
 export default defineConfig({
   site: "https://mypreflight.io",
   redirects: {
     "/sign-in": "https://app.mypreflight.io/sign-in",
     ...Object.fromEntries(appChangelogBeforeSplit.map((id) => [`/changelog/${id}`, `/changelog/app/${id}`])),
+    ...Object.fromEntries(mapsEntriesFromAppChangelog.map((id) => [`/changelog/app/${id}`, `/changelog/maps/${id}`])),
     "/changelog/page/2": "/changelog/app/page/2",
     "/changelog/page/3": "/changelog/app/page/3",
   },

@@ -1,8 +1,8 @@
 ---
 title: "Open any airport on MyPreflight Maps, without an account"
-date: 2026-12-23T21:00:00Z
-version: "2.180.0"
-area: "Maps"
+date: 2026-12-23T22:31:13Z
+version: "1.0.0"
+area: "Airports"
 summary: "MyPreflight Maps is a new site at maps.mypreflight.io that shows any airport we hold on MyPreflight Map. Search by name, city or code, switch runways, terminals, stands and gates on or off, and share a link that opens on that airport. It needs no account."
 figures:
   - after:

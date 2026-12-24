@@ -37,4 +37,8 @@ const changelog = (product: ChangelogProduct) => {
   });
 };
 
-export const collections = { appChangelog: changelog("app"), transponderChangelog: changelog("transponder") };
+export const collections = {
+  appChangelog: changelog("app"),
+  mapsChangelog: changelog("maps"),
+  transponderChangelog: changelog("transponder"),
+};

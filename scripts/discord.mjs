@@ -5,9 +5,14 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const ROOT = "discord";
 const SITE = "https://mypreflight.io";
-const RELEASE_REPOS = { app: "mypreflight/app", transponder: "mypreflight/transponder-app" };
+const RELEASE_REPOS = {
+  app: "mypreflight/app",
+  maps: "mypreflight/maps-app",
+  transponder: "mypreflight/transponder-app",
+};
 const SEE_IT = {
   app: { name: "MyPreflight", url: "https://app.mypreflight.io" },
+  maps: { name: "MyPreflight Maps", url: "https://maps.mypreflight.io" },
   transponder: { name: "MyPreflight Transponder", url: `${SITE}/transponder` },
 };
 const MAX_CONTENT = 2000;

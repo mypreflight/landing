@@ -102,6 +102,7 @@ export const PRIVACY_SHORT: Policy = {
             ["Discord Login", "Optional sign-in using a Discord account"],
             ["Google reCAPTCHA", "Protecting forms and the Service against automated abuse"],
             ["Leaflet and OpenStreetMap", "Displaying map features, where used"],
+            ["Cloudflare Web Analytics", "Counting visits to MyPreflight Maps, without cookies"],
           ],
         },
         {
@@ -126,6 +127,10 @@ export const PRIVACY_SHORT: Policy = {
         {
           kind: "paragraph",
           text: "We do not currently use advertising cookies, behavioural advertising, Meta Pixel, Google Analytics, or similar marketing analytics tools.",
+        },
+        {
+          kind: "paragraph",
+          text: "On MyPreflight Maps (maps.mypreflight.io) we count visits with Cloudflare Web Analytics: which pages are opened, the site a visitor came from, the country, and the type of browser and device. It sets no cookies, stores nothing on your device, and does not identify you or follow you to other sites.",
         },
         {
           kind: "paragraph",
@@ -326,6 +331,10 @@ export const PRIVACY_LONG: Policy = {
               "Legitimate interests — Article 6(1)(f) GDPR. Our legitimate interests include maintaining the confidentiality, integrity, availability, and security of the Service and defending it against misuse",
             ],
             [
+              "Counting visits to MyPreflight Maps, to see which airports are used and where visitors come from",
+              "Legitimate interests — Article 6(1)(f) GDPR. Our legitimate interest is understanding how a public site is used, with statistics that do not identify visitors",
+            ],
+            [
               "Complying with legal obligations and responding to valid requests from public authorities",
               "Compliance with a legal obligation — Article 6(1)(c) GDPR",
             ],
@@ -362,7 +371,7 @@ export const PRIVACY_LONG: Policy = {
       blocks: [
         {
           kind: "paragraph",
-          text: "We do not sell personal data. We do not disclose personal data to advertising networks or independent analytics vendors.",
+          text: "We do not sell personal data. We do not disclose personal data to advertising networks. The only analytics provider we use is Cloudflare, for visit statistics on MyPreflight Maps, as described in section 8.",
         },
         {
           kind: "paragraph",
@@ -374,6 +383,7 @@ export const PRIVACY_LONG: Policy = {
             "DigitalOcean, as the hosting and infrastructure provider",
             "Google, where Google Sign-In or Google reCAPTCHA is used",
             "Discord, where Discord Login is selected by the user",
+            "Cloudflare, which counts visits to MyPreflight Maps through Cloudflare Web Analytics",
             "OpenStreetMap-related providers and Leaflet-related technical resources where map functionality is used",
             "Public authorities, courts, regulators, or other authorised entities where disclosure is required by law or necessary to establish, exercise, or defend legal claims",
             "A successor entity in the event of a merger, restructuring, sale, or transfer of all or part of the business, subject to applicable legal safeguards",
@@ -391,7 +401,7 @@ export const PRIVACY_LONG: Policy = {
       blocks: [
         {
           kind: "paragraph",
-          text: "The Service may involve processing or access to personal data outside the European Economic Area, including in the United States, particularly through DigitalOcean and Google services.",
+          text: "The Service may involve processing or access to personal data outside the European Economic Area, including in the United States, particularly through DigitalOcean, Google and Cloudflare services.",
         },
         {
           kind: "paragraph",
@@ -433,6 +443,7 @@ export const PRIVACY_LONG: Policy = {
               "Deleted when no longer needed to handle the request, provide follow-up support, protect against abuse, or establish, exercise, or defend legal claims.",
             ],
             ["Security, audit, and server logs", "Up to 1 month"],
+            ["Visit statistics for MyPreflight Maps", "Available to us for up to 6 months"],
             ["Backups", "Up to 1 month under the backup-rotation cycle."],
             [
               "Transactional-email records",
@@ -462,7 +473,11 @@ export const PRIVACY_LONG: Policy = {
         },
         {
           kind: "paragraph",
-          text: "We do not currently use advertising cookies, behavioural advertising technologies, Google Analytics, or analogous third-party analytics/marketing trackers.",
+          text: "We do not currently use advertising cookies, behavioural advertising technologies, Google Analytics, or analogous marketing trackers.",
+        },
+        {
+          kind: "paragraph",
+          text: "MyPreflight Maps (maps.mypreflight.io) uses Cloudflare Web Analytics to count visits. A script from Cloudflare reports the address of the page opened, the page the visitor came from, the time and how fast the page loaded. The country and the type of browser and device are derived from the request. As with any request on the internet, Cloudflare’s servers receive the visitor’s IP address when the report is sent. According to Cloudflare, the service uses no cookies or local storage and does not fingerprint individuals. We see totals only, never a single visitor. It is not used in the MyPreflight app or on mypreflight.io.",
         },
         {
           kind: "paragraph",

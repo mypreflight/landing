@@ -1,3 +1,5 @@
+import { MAPS_BRAND } from "./content/maps-brand";
+
 export const SITE_NAME = "MyPreflight";
 export const SITE_ORIGIN = "https://mypreflight.io";
 export const APP_URL = "https://app.mypreflight.io";
@@ -31,6 +33,7 @@ export const SITE_DESCRIPTION =
 
 export const OG_IMAGE = {
   path: "/og.png",
+  type: "image/png",
   width: 1200,
   height: 630,
   alt: "MyPreflight, the electronic flight board for flight simulation, beside a leg tracked live from Boston to Philadelphia.",
@@ -281,7 +284,7 @@ export const CHANGELOGS = {
     lead: "MyPreflight Maps shows any airport we hold, without an account. Here's what we've been building into it, newest first, and wherever a screen changed, you can flip between how it looked before and after.",
     releasesUrl: MAPS_RELEASES_URL,
     versionExample: "1.4.0",
-    areas: ["Map", "Airports", "Sharing"],
+    areas: ["Map", "Airports", "Sharing", "App"],
   },
   transponder: {
     name: "Transponder",
@@ -522,6 +525,11 @@ export const LLMS = {
           note: "the Windows app that reports your aircraft from the simulator: what it does, how to set it up, its footprint and the download",
         },
         {
+          label: MAPS_BRAND.title,
+          url: `${SITE_ORIGIN}${MAPS_BRAND.markdownPath}`,
+          note: "how MyPreflight Maps looks and sounds: name, logo, colours, type, preview pictures, interface and words, with links to the files",
+        },
+        {
           label: "MyPreflight Tracker app changelog",
           url: `${SITE_ORIGIN}${CHANGELOGS.app.markdownPath}`,
           note: "every feature and fix that has reached the Tracker app, the flight board at app.mypreflight.io, newest first",
@@ -567,6 +575,7 @@ export const FOOTER = {
         { label: "Maps", href: MAPS_URL, external: true },
         { label: "Changelog", href: CHANGELOGS.app.path, external: false },
         { label: "Discord", href: DISCORD_URL, external: true },
+        { label: MAPS_BRAND.title, href: MAPS_BRAND.path, external: false },
       ],
     },
     {

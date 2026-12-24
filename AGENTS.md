@@ -23,7 +23,7 @@ site only. The product is flagged as in development in the hero, with launch sch
 2026.
 
 Routes: the marketing page at `/`, the Transponder's download page at `/transponder` (see
-"Transponder page" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,
+"Transponder page" below), the Maps brandbook at `/brand/maps` (see "Maps brandbook" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,
 `/changelog/maps` and `/changelog/transponder` with one page per entry (see "Changelog" below), a `404`, and the generated
 text routes covered under "Machine-readable copies". There is no other page.
 
@@ -269,6 +269,22 @@ build; the version printed beside it is the newest Transponder changelog entry's
 Every fact on the page comes from the Transponder's README and the knowledge base's
 `product/transponder.md`: check both before changing copy.
 
+## Maps brandbook
+
+`/brand/maps` is the brandbook of MyPreflight Maps, the app at maps.mypreflight.io. All its copy and values live in
+`src/content/maps-brand.ts`, which also builds its markdown copy, `/brand/maps.html.md`, listed in `llms.txt`.
+`product/brand/maps.md` in the knowledge base holds the same rules and wins where the two differ, so change both.
+It lives here for now; it is linked from the footer, not from the navbar.
+
+The files in `public/brand/maps/` come from `mypreflight/maps-app` and are what that app uses: `pin.svg`,
+`icon.svg`, `favicon.svg`, `icon-512.png`, the runway in both themes, `preview.jpg` (its `public/social/maps.jpg`, also
+this page's social card, through the layout's `image`), six airport preview pictures and captures of the running
+app. Copy them again when they change there; never edit them here. `MapsLogo.astro` sets the logo as live text beside
+the pin, with the app's proportions.
+
+Airport codes and hex values are set in Roboto Mono (`--font-figures`), a 23 KB subset cut to printable ASCII, the
+middle dot and the multiplication sign, under `public/fonts/roboto-mono-OFL.txt`. Only this page loads it.
+
 ## Changelog
 
 There are three changelogs, one per thing a pilot opens: the Tracker app (app.mypreflight.io, the
@@ -402,6 +418,10 @@ nobody.
 A post covers what a pilot can now do, not one changelog entry: one release can be one post with
 several slides, and small fixes get none. It goes in the landing PR of the last changelog entry it
 covers. The images are the 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1.
+
+A Maps post's slides carry the Maps logo at the top left instead of the main one and the corner label: in the copy
+of the skill's `slides.html`, show `public/brand/maps/pin.svg` 64 px tall with `mypreflight Maps` beside it at 40 px,
+in the grays of the Maps brandbook, and let the footer name `maps.mypreflight.io`.
 
 Each slide stands on a background drawn from what the update delivered, never on the flat page
 colour: the airport with its runways in use for an airport feature, the route or the fuel along it

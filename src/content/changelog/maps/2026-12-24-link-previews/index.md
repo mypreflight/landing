@@ -11,4 +11,4 @@ figures:
       caption: "The picture for maps.mypreflight.io/KJFK."
 ---
 
-Until now a link to an airport arrived in a chat as a bare address, and whoever you sent it to had to open it to see which airport you meant. Each airport also has a page of its own now that search engines can read.
+Until now every airport link came with the same general picture of the site, so you had to read the text beside it to see which airport it was. Now the picture is the airport, drawn from the same map that opens when you follow the link.

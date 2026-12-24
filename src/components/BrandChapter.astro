@@ -1,0 +1,35 @@
+---
+import type { BrandChapter } from "../content/maps-brand";
+import { typeset } from "../lib/changelog";
+
+interface Props {
+  chapter: BrandChapter;
+}
+
+const { id, heading, lead, rules } = Astro.props.chapter;
+---
+
+<section id={id} aria-labelledby={`${id}-heading`} class="scroll-mt-24 border-t border-gray-200 pt-12 dark:border-gray-800">
+  <h2
+    id={`${id}-heading`}
+    class="max-w-2xl text-2xl font-bold tracking-tight text-balance text-gray-900 sm:text-3xl dark:text-white"
+  >
+    {heading}
+  </h2>
+  <p class="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 dark:text-gray-300">{typeset(lead)}</p>
+  <div class="mt-8 flex flex-col gap-8">
+    <slot />
+    {
+      rules.length > 0 && (
+        <ul class="flex max-w-2xl flex-col gap-3">
+          {rules.map((rule) => (
+            <li class="flex gap-3 text-base leading-relaxed text-gray-700 dark:text-gray-200">
+              <span aria-hidden="true" class="mt-2.5 size-1.5 shrink-0 rounded-full bg-gray-400 dark:bg-gray-500" />
+              <span class="min-w-0">{typeset(rule)}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>

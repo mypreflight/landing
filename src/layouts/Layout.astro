@@ -4,15 +4,29 @@ import Navbar from "../components/Navbar.astro";
 import { APP_URL, DISCORD_URL, FAQ, OG_IMAGE, OWNER_NAME, OWNER_URL, SITE_NAME } from "../constants";
 import "../styles/global.css";
 
+interface ShareImage {
+  path: string;
+  type: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 interface Props {
   title: string;
   description: string;
   robots?: string;
+  image?: ShareImage;
 }
 
-const { title, description, robots = "index, follow, max-image-preview:large, max-snippet:-1" } = Astro.props;
+const {
+  title,
+  description,
+  robots = "index, follow, max-image-preview:large, max-snippet:-1",
+  image = OG_IMAGE,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(OG_IMAGE.path, Astro.site);
+const ogImage = new URL(image.path, Astro.site);
 
 const softwareApplication = {
   "@context": "https://schema.org",
@@ -23,7 +37,7 @@ const softwareApplication = {
   applicationCategory: "UtilitiesApplication",
   applicationSubCategory: "Flight simulation",
   operatingSystem: "Web browser, Windows 10, Windows 11",
-  image: ogImage.href,
+  image: new URL(OG_IMAGE.path, Astro.site).href,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@type": "Person", name: OWNER_NAME, url: OWNER_URL },
   sameAs: [DISCORD_URL],
@@ -70,15 +84,15 @@ const faqPage = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content={String(OG_IMAGE.width)} />
-    <meta property="og:image:height" content={String(OG_IMAGE.height)} />
-    <meta property="og:image:alt" content={OG_IMAGE.alt} />
+    <meta property="og:image:type" content={image.type} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={OG_IMAGE.alt} />
+    <meta name="twitter:image:alt" content={image.alt} />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(softwareApplication)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqPage)} />

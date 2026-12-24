@@ -36,8 +36,7 @@ export const MAPS_BRAND = {
   lead: "MyPreflight Maps is one full-screen map of airports, free and open to anyone. This page holds what makes it recognisable, from the pin on a home screen to the picture under a shared link.",
   outlineLabel: "On this page",
   coverLabel: "The end of runway 33 at Warsaw Chopin, the picture MyPreflight Maps opens with",
-  rightsNote:
-    "The MyPreflight name, the logo and these files are not under an open licence. All rights are reserved. You may use the files to write about MyPreflight Maps or link to it.",
+  rightsNote: "The MyPreflight name, the logo and these files are not under an open licence. All rights are reserved.",
   previewCard: {
     path: "/brand/maps/preview.jpg",
     type: "image/jpeg",
@@ -192,7 +191,7 @@ export const MAP: BrandChapter = {
     "Every airport is its own dot, never grouped. A filled dot is a Flagship airport, a ring is any other.",
     "Codes come first, names closer in, and then the drawing takes over from the dot.",
     "Gates are off until someone turns them on.",
-    'The words "For flight simulation only" and the credit to OpenStreetMap contributors are always on screen.',
+    "The map always says it is for simulation only, and credits OpenStreetMap contributors.",
   ],
 };
 
@@ -217,7 +216,7 @@ export const PREVIEWS: BrandChapter = {
     "Words on the left, the airport on the right with north up, the logo at the bottom left.",
     "Always the light colours, because the picture lands on pages we don't control.",
     "A runway number that would cover another moves along its runway, or is left out.",
-    "The credit line stays at the bottom right.",
+    "The credit line stays at the bottom right, on a light plate.",
     "An airport that can't be drawn shows the site's own picture instead of a half-finished one.",
   ],
 };
@@ -237,7 +236,7 @@ export const PREVIEW_MEASURES: readonly BrandRow[] = [
   { term: "Name", value: "Noto Sans 700, 56 px. 48 px above 20 letters, 42 px above 30" },
   { term: "Codes", value: "Roboto Mono 500, 34 px, Indigo 600" },
   { term: "Place", value: "Noto Sans 400, 24 px" },
-  { term: "Logo", value: "50 px pin, 30 px name" },
+  { term: "Logo", value: "48 px pin, 30 px name" },
   { term: "Airport", value: "Runways and aprons fit a box of 610 × 480 px" },
 ];
 
@@ -264,8 +263,8 @@ export const WORDS: BrandChapter = {
     'Name the airport and count what it has. A number says more than "detailed".',
     "Call it a map for flight simulation. Never suggest real-world navigation.",
     "An error says what happened and what to do next.",
-    "No em dashes, no exclamation marks, no superlatives.",
-    "Changelog entries and Discord posts show the real app or a real preview picture, one change at a time.",
+    "No em dashes and no superlatives. An exclamation mark only in the bold first line of a Discord post.",
+    "Changelog entries and Discord posts show the real app or a real preview picture, one change at a time. Their slides carry the Maps logo at the top left.",
   ],
 };
 

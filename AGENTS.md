@@ -405,6 +405,10 @@ A post covers what a pilot can now do, not one changelog entry: one release can 
 several slides, and small fixes get none. It goes in the landing PR of the last changelog entry it
 covers. The images are the 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1.
 
+A Maps post's slides carry the Maps logo at the top left instead of the main one and the corner label: in the copy
+of the skill's `slides.html`, show `public/brand/maps/pin.svg` 64 px tall with `mypreflight Maps` beside it at 40 px,
+in the grays of the Maps brandbook, and let the footer name `maps.mypreflight.io`.
+
 Each slide stands on a background drawn from what the update delivered, never on the flat page
 colour: the airport with its runways in use for an airport feature, the route or the fuel along it
 for a flight plan, the sky over the city at that hour for a place. A feature with none of its own

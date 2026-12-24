@@ -1,0 +1,342 @@
+---
+import BrandChapter from "../../components/BrandChapter.astro";
+import BrandRows from "../../components/BrandRows.astro";
+import BrandSwatches from "../../components/BrandSwatches.astro";
+import MapsLogo from "../../components/MapsLogo.astro";
+import Mark from "../../components/Mark.astro";
+import {
+  BRAND_COLOURS,
+  BRAND_FILES,
+  CHAPTERS,
+  COLOUR,
+  DRAWINGS,
+  FILES,
+  GROUND_COLOURS,
+  IDEA,
+  INTERFACE,
+  LOGO_GROUNDS,
+  LOGO_MISTAKES,
+  MAP,
+  MAPS_BRAND,
+  NAME,
+  NAME_FORMS,
+  PIN,
+  PREVIEW_EXAMPLES,
+  PREVIEW_MEASURES,
+  PREVIEWS,
+  RUNWAY,
+  TYPE,
+  TYPE_SAMPLES,
+  WORDING,
+  WORDS,
+} from "../../content/maps-brand";
+import Layout from "../../layouts/Layout.astro";
+import { typeset } from "../../lib/changelog";
+
+const { assets } = MAPS_BRAND;
+const frame = "rounded-xl border border-gray-200 dark:border-gray-800";
+const caption = "mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300";
+const pinSizes = [
+  { file: "icon.svg", size: 128 },
+  { file: "icon.svg", size: 64 },
+  { file: "favicon.svg", size: 32 },
+  { file: "favicon.svg", size: 16 },
+];
+const themes = ["light", "dark"] as const;
+---
+
+<Layout title={MAPS_BRAND.title} description={MAPS_BRAND.description} image={MAPS_BRAND.previewCard}>
+  <main class="flex-1 px-6 pt-32 pb-20 sm:pt-36 sm:pb-28">
+    <div class="mx-auto max-w-6xl">
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400">{MAPS_BRAND.eyebrow}</p>
+        <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight text-balance text-gray-900 sm:text-5xl dark:text-white">
+          {MAPS_BRAND.heading}
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-pretty text-gray-600 dark:text-gray-300">{MAPS_BRAND.lead}</p>
+      </div>
+
+      <div class="maps-ground relative mt-10 h-80 overflow-hidden rounded-2xl sm:h-112" role="img" aria-label={MAPS_BRAND.coverLabel}>
+        <img src={`${assets}/runway-light.svg`} alt="" class="absolute inset-0 size-full object-cover dark:hidden" />
+        <img src={`${assets}/runway-dark.svg`} alt="" class="absolute inset-0 hidden size-full object-cover dark:block" />
+        <p class="absolute bottom-6 left-6 text-2xl text-gray-700 sm:bottom-10 sm:left-10 sm:text-4xl dark:text-white">
+          my<b>preflight</b> <span class="text-gray-500 dark:text-gray-400">Maps</span>
+        </p>
+      </div>
+
+      <div class="mt-16 lg:grid lg:grid-cols-4 lg:gap-12">
+        <nav class="mb-12 lg:sticky lg:top-28 lg:mb-0 lg:self-start" aria-label={MAPS_BRAND.outlineLabel}>
+          <p class="text-sm font-bold text-gray-900 dark:text-white">{MAPS_BRAND.outlineLabel}</p>
+          <ol class="mt-3 flex flex-wrap gap-x-5 lg:flex-col lg:gap-x-0">
+            {
+              CHAPTERS.map((chapter) => (
+                <li>
+                  <a
+                    href={`#${chapter.id}`}
+                    class="inline-block py-1.5 text-sm text-gray-600 transition-colors duration-200 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-gray-300 dark:hover:text-indigo-400"
+                  >
+                    {chapter.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="flex min-w-0 flex-col gap-20 lg:col-span-3">
+          <BrandChapter chapter={IDEA} />
+
+          <BrandChapter chapter={NAME}>
+            <div class={`maps-ground grid h-56 place-items-center sm:h-72 ${frame}`}>
+              <p class="text-3xl text-gray-700 sm:text-6xl dark:text-white">
+                my<b>preflight</b> <span class="text-gray-500 dark:text-gray-400">Maps</span>
+              </p>
+            </div>
+            <ul class="grid gap-4 sm:grid-cols-3">
+              {
+                LOGO_GROUNDS.map((ground) => (
+                  <li>
+                    <div class={`grid h-36 place-items-center ${frame}`} style={`background-color: ${ground.ground}`}>
+                      <MapsLogo name={ground.name} suffix={ground.suffix} class="text-xl" />
+                    </div>
+                    <p class={caption}>{ground.label}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <BrandRows rows={NAME_FORMS} />
+            <ul class="grid gap-4 sm:grid-cols-2">
+              {
+                LOGO_MISTAKES.map((mistake) => (
+                  <li>
+                    <div class={`grid h-28 place-items-center bg-white px-6 ${frame}`} aria-hidden="true">
+                      {mistake.kind === "indigo" && <MapsLogo name="#6875f5" suffix="#6875f5" class="text-xl" />}
+                      {mistake.kind === "bold" && <MapsLogo name="#374151" suffix="#374151" class="text-xl font-bold" />}
+                      {mistake.kind === "split" && (
+                        <span class="flex w-full items-center justify-between text-xl text-gray-700">
+                          <span class="maps-logo">
+                            <img src={`${assets}/pin.svg`} alt="" width="304" height="392" />
+                            <span>
+                              my<b>preflight</b>
+                            </span>
+                          </span>
+                          <span class="text-sm font-bold">Maps</span>
+                        </span>
+                      )}
+                      {mistake.kind === "mark" && (
+                        <span class="flex items-center gap-2 text-xl text-gray-700">
+                          <Mark class="h-7 w-auto text-indigo-500" />
+                          <span>
+                            my<b>preflight</b> <span class="text-gray-500">Maps</span>
+                          </span>
+                        </span>
+                      )}
+                    </div>
+                    <p class={caption}>{typeset(mistake.label)}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </BrandChapter>
+
+          <BrandChapter chapter={PIN}>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <div class={`grid h-56 place-items-center bg-gray-50 dark:bg-gray-900 ${frame}`}>
+                  <img src={`${assets}/icon-512.png`} alt="The Maps icon: a white pin on indigo" width="128" height="128" class="rounded-3xl" />
+                </div>
+                <p class={caption}>Maps</p>
+              </div>
+              <div>
+                <div class={`grid h-56 place-items-center bg-gray-50 dark:bg-gray-900 ${frame}`}>
+                  <img src="/icon-512.png" alt="The Tracker app icon: the indigo mark on pale gray" width="128" height="128" class="rounded-3xl" />
+                </div>
+                <p class={caption}>The Tracker app, for comparison</p>
+              </div>
+            </div>
+            <div>
+              <div class={`flex flex-wrap items-end gap-8 bg-gray-50 p-8 dark:bg-gray-900 ${frame}`}>
+                {
+                  pinSizes.map(({ file, size }) => (
+                    <figure class="flex flex-col items-center gap-3">
+                      <img src={`${assets}/${file}`} alt="" width={size} height={size} class={file === "icon.svg" ? "rounded-2xl" : undefined} />
+                      <figcaption class="font-figures text-sm text-gray-600 dark:text-gray-300">{size}</figcaption>
+                    </figure>
+                  ))
+                }
+                <figure class="flex flex-col items-center gap-3">
+                  <img src={`${assets}/pin.svg`} alt="" width="50" height="64" />
+                  <figcaption class="text-sm text-gray-600 dark:text-gray-300">On a page</figcaption>
+                </figure>
+              </div>
+              <p class={caption}>Sizes in pixels. 32 and 16 use the favicon file.</p>
+            </div>
+          </BrandChapter>
+
+          <BrandChapter chapter={RUNWAY}>
+            <div class="grid gap-4 sm:grid-cols-2">
+              {
+                themes.map((theme) => (
+                  <div>
+                    <img
+                      src={`${assets}/runway-${theme}.svg`}
+                      alt={`The runway in its ${theme} colours`}
+                      width="844"
+                      height="844"
+                      loading="lazy"
+                      class={`aspect-square w-full object-cover ${frame}`}
+                    />
+                    <p class={caption}>{theme === "light" ? "Light" : "Dark"}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </BrandChapter>
+
+          <BrandChapter chapter={COLOUR}>
+            <div>
+              <h3 class="mb-4 text-lg font-bold text-gray-900 dark:text-white">Brand</h3>
+              <BrandSwatches colours={BRAND_COLOURS} />
+            </div>
+            <div>
+              <h3 class="mb-4 text-lg font-bold text-gray-900 dark:text-white">Ground</h3>
+              <BrandSwatches colours={GROUND_COLOURS} />
+              <p class={caption}>
+                These draw the splash and the preview pictures. The full drawing in the app has finer steps of the same colours.
+              </p>
+            </div>
+          </BrandChapter>
+
+          <BrandChapter chapter={TYPE}>
+            <ul class="border-t border-gray-200 dark:border-gray-800">
+              {
+                TYPE_SAMPLES.map((sample) => (
+                  <li class="border-b border-gray-200 py-6 dark:border-gray-800">
+                    <p
+                      class:list={[
+                        "text-gray-900 dark:text-white",
+                        sample.kind === "heading" && "text-4xl font-bold tracking-tight sm:text-5xl",
+                        sample.kind === "code" && "font-figures text-3xl font-medium",
+                        sample.kind === "body" && "text-xl",
+                      ]}
+                    >
+                      {sample.sample}
+                    </p>
+                    <p class={caption}>{sample.use}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </BrandChapter>
+
+          <BrandChapter chapter={MAP}>
+            {
+              [
+                { file: "frankfurt", alt: "Frankfurt open in MyPreflight Maps", text: "Frankfurt, with the panel open" },
+                { file: "airports", alt: "Airports across Europe as dots in MyPreflight Maps", text: "Europe, one dot for each airport" },
+              ].map((shot) => (
+                <div>
+                  {themes.map((theme) => (
+                    <img
+                      src={`${assets}/${shot.file}-${theme}.avif`}
+                      alt={shot.alt}
+                      width="1920"
+                      height="1200"
+                      loading="lazy"
+                      class:list={["h-auto w-full", frame, theme === "light" ? "dark:hidden" : "hidden dark:block"]}
+                    />
+                  ))}
+                  <p class={caption}>{shot.text}</p>
+                </div>
+              ))
+            }
+            <BrandRows rows={DRAWINGS} />
+          </BrandChapter>
+
+          <BrandChapter chapter={PREVIEWS}>
+            <ul class="grid gap-4 sm:grid-cols-2">
+              {
+                PREVIEW_EXAMPLES.map((example) => (
+                  <li>
+                    <img
+                      src={`${assets}/${example.file}`}
+                      alt={`The preview picture of ${example.airport}`}
+                      width="1200"
+                      height="630"
+                      loading="lazy"
+                      class={`h-auto w-full ${frame}`}
+                    />
+                  </li>
+                ))
+              }
+            </ul>
+            <BrandRows rows={PREVIEW_MEASURES} />
+          </BrandChapter>
+
+          <BrandChapter chapter={INTERFACE}>
+            <div class="grid grid-cols-2 gap-4 sm:max-w-xl">
+              {
+                themes.map((theme) => (
+                  <div>
+                    <img
+                      src={`${assets}/warsaw-phone-${theme}.avif`}
+                      alt={`Warsaw Chopin on a phone, ${theme}`}
+                      width="780"
+                      height="1688"
+                      loading="lazy"
+                      class={`h-auto w-full ${frame}`}
+                    />
+                  </div>
+                ))
+              }
+            </div>
+          </BrandChapter>
+
+          <BrandChapter chapter={WORDS}>
+            <ul class="border-t border-gray-200 dark:border-gray-800">
+              {
+                WORDING.map((pair) => (
+                  <li class="grid gap-4 border-b border-gray-200 py-4 sm:grid-cols-2 sm:gap-8 dark:border-gray-800">
+                    <div>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Instead of</p>
+                      <p class="mt-1 text-base text-gray-600 dark:text-gray-300">{typeset(pair.avoid)}</p>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Write</p>
+                      <p class="mt-1 text-base text-gray-900 dark:text-white">{typeset(pair.write)}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </BrandChapter>
+
+          <BrandChapter chapter={FILES}>
+            <ul class="border-t border-gray-200 dark:border-gray-800">
+              {
+                BRAND_FILES.map((file) => (
+                  <li class="border-b border-gray-200 dark:border-gray-800">
+                    <a
+                      href={file.href}
+                      download
+                      class="group flex min-h-14 items-center gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                    >
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-base font-bold text-gray-900 dark:text-white">{file.name}</span>
+                        <span class="block text-sm text-gray-600 dark:text-gray-300">{typeset(file.note)}</span>
+                      </span>
+                      <span class="text-sm font-bold text-indigo-600 group-hover:underline dark:text-indigo-400">
+                        Download<span class="sr-only"> {file.name}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">{typeset(MAPS_BRAND.rightsNote)}</p>
+          </BrandChapter>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

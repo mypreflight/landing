@@ -1,0 +1,21 @@
+---
+import type { BrandRow } from "../content/maps-brand";
+import { typeset } from "../lib/changelog";
+
+interface Props {
+  rows: readonly BrandRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl class="border-t border-gray-200 dark:border-gray-800">
+  {
+    rows.map((row) => (
+      <div class="grid gap-1 border-b border-gray-200 py-3 sm:grid-cols-3 sm:gap-6 dark:border-gray-800">
+        <dt class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{row.term}</dt>
+        <dd class="text-base text-pretty text-gray-900 sm:col-span-2 dark:text-white">{typeset(row.value)}</dd>
+      </div>
+    ))
+  }
+</dl>

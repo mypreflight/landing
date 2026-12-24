@@ -23,7 +23,7 @@ site only. The product is flagged as in development in the hero, with launch sch
 2026.
 
 Routes: the marketing page at `/`, the Transponder's download page at `/transponder` (see
-"Transponder page" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,
+"Transponder page" below), the Maps brandbook at `/brand/maps` (see "Maps brandbook" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,
 `/changelog/maps` and `/changelog/transponder` with one page per entry (see "Changelog" below), a `404`, and the generated
 text routes covered under "Machine-readable copies". There is no other page.
 
@@ -254,6 +254,22 @@ build; the version printed beside it is the newest Transponder changelog entry's
 (`TRANSPONDER.size`) is typed in and is what Windows shows; update it when a release changes it.
 Every fact on the page comes from the Transponder's README and the knowledge base's
 `product/transponder.md`: check both before changing copy.
+
+## Maps brandbook
+
+`/brand/maps` is the brandbook of MyPreflight Maps, the app at maps.mypreflight.io. All its copy and values live in
+`src/content/maps-brand.ts`, which also builds its markdown copy, `/brand/maps.html.md`, listed in `llms.txt`.
+`product/brand/maps.md` in the knowledge base holds the same rules and wins where the two differ, so change both.
+It lives here for now; it is linked from the footer, not from the navbar.
+
+The files in `public/brand/maps/` come from `mypreflight/maps-app` and are what that app uses: `pin.svg`,
+`icon.svg`, `favicon.svg`, `icon-512.png`, the runway in both themes, `preview.jpg` (its `public/social/maps.jpg`, also
+this page's social card, through the layout's `image`), six airport preview pictures and captures of the running
+app. Copy them again when they change there; never edit them here. `MapsLogo.astro` sets the logo as live text beside
+the pin, with the app's proportions.
+
+Airport codes and hex values are set in Roboto Mono (`--font-figures`), a 23 KB subset cut to printable ASCII, the
+middle dot and the multiplication sign, under `public/fonts/roboto-mono-OFL.txt`. Only this page loads it.
 
 ## Changelog
 

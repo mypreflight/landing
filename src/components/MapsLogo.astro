@@ -1,0 +1,17 @@
+---
+import { MAPS_BRAND } from "../content/maps-brand";
+
+interface Props {
+  name?: string;
+  suffix?: string;
+  class?: string;
+}
+
+const { name, suffix, class: className } = Astro.props;
+const colour = (value?: string) => (value === undefined ? undefined : `color: ${value}`);
+---
+
+<span class:list={["maps-logo", className]} style={colour(name)}>
+  <img src={`${MAPS_BRAND.assets}/pin.svg`} alt="" width="304" height="392" />
+  <span>my<b>preflight</b> <span style={colour(suffix)}>Maps</span></span>
+</span>

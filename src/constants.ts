@@ -4,6 +4,7 @@ export const APP_URL = "https://app.mypreflight.io";
 export const MAPS_URL = "https://maps.mypreflight.io";
 export const DISCORD_URL = "https://discord.gg/YVatSsZQyw";
 export const APP_RELEASES_URL = "https://github.com/mypreflight/app/releases/tag";
+export const MAPS_RELEASES_URL = "https://github.com/mypreflight/maps-app/releases/tag";
 export const TRANSPONDER_RELEASES_URL = "https://github.com/mypreflight/transponder-app/releases/tag";
 export const TRANSPONDER_SOURCE_URL = "https://github.com/mypreflight/transponder-app";
 export const TRANSPONDER_DOWNLOAD_URL =
@@ -205,7 +206,7 @@ export const CHANGELOG = {
   markdownPath: "/changelog.md",
   title: `Changelog, ${SITE_NAME}`,
   description:
-    "Every feature and fix that reaches the MyPreflight web app and the Transponder, newest first, with the screen before and after the change.",
+    "Every feature and fix that reaches the MyPreflight Tracker app, the Maps app and the Transponder, newest first, with the screen before and after the change.",
   heading: "Changelog",
   switchLabel: "Choose a changelog",
   movedLabel: "The changelog now lives at",
@@ -229,18 +230,32 @@ export const CHANGELOG = {
 
 export const CHANGELOGS = {
   app: {
-    name: "Web app",
+    name: "Tracker app",
     path: `${CHANGELOG.path}/app`,
     feedPath: `${CHANGELOG.path}/app/feed.xml`,
     markdownPath: `${CHANGELOG.path}/app.md`,
-    title: `Web app changelog, ${SITE_NAME}`,
-    longTitle: `${SITE_NAME} web app changelog`,
+    title: `Tracker app changelog, ${SITE_NAME}`,
+    longTitle: `${SITE_NAME} Tracker app changelog`,
     description:
-      "Every feature and fix that reaches the MyPreflight web app, newest first, with the screen before and after the change.",
-    lead: "Here's what we've been building into the web app, one release at a time. The newest is at the top, and wherever a screen changed, you can flip between how it looked before and after.",
+      "Every feature and fix that reaches the MyPreflight Tracker app, newest first, with the screen before and after the change.",
+    lead: "The Tracker app is where you brief, fly and look back on your flights. Here's what we've been building into it, one release at a time. The newest is at the top, and wherever a screen changed, you can flip between how it looked before and after.",
     releasesUrl: APP_RELEASES_URL,
     versionExample: "2.124.0",
     areas: ["Flight tracking", "Maps", "Briefing", "Dashboard", "Transponder", "Account", "Airport data", "App"],
+  },
+  maps: {
+    name: "Maps app",
+    path: `${CHANGELOG.path}/maps`,
+    feedPath: `${CHANGELOG.path}/maps/feed.xml`,
+    markdownPath: `${CHANGELOG.path}/maps.md`,
+    title: `Maps app changelog, ${SITE_NAME}`,
+    longTitle: `${SITE_NAME} Maps app changelog`,
+    description:
+      "Every feature that reaches MyPreflight Maps, the airport maps open to anyone, newest first, with the screen before and after the change.",
+    lead: "MyPreflight Maps shows any airport we hold, without an account. Here's what we've been building into it, newest first, and wherever a screen changed, you can flip between how it looked before and after.",
+    releasesUrl: MAPS_RELEASES_URL,
+    versionExample: "1.4.0",
+    areas: ["Map", "Airports", "Sharing"],
   },
   transponder: {
     name: "Transponder",
@@ -481,9 +496,14 @@ export const LLMS = {
           note: "the Windows app that reports your aircraft from the simulator: what it does, how to set it up, its footprint and the download",
         },
         {
-          label: "MyPreflight web app changelog",
+          label: "MyPreflight Tracker app changelog",
           url: `${SITE_ORIGIN}${CHANGELOGS.app.markdownPath}`,
-          note: "every feature and fix that has reached the web app, newest first",
+          note: "every feature and fix that has reached the Tracker app, the flight board at app.mypreflight.io, newest first",
+        },
+        {
+          label: "MyPreflight Maps app changelog",
+          url: `${SITE_ORIGIN}${CHANGELOGS.maps.markdownPath}`,
+          note: "every feature that has reached MyPreflight Maps, the airport maps open to anyone, newest first",
         },
         {
           label: "MyPreflight Transponder changelog",

@@ -1,8 +1,8 @@
 ---
 title: "Zoom in on an airport and MyPreflight Maps opens it"
 date: 2026-12-23T23:42:36Z
-version: "2.183.0"
-area: "Maps"
+version: "1.1.0"
+area: "Map"
 summary: "On MyPreflight Maps, zooming in on an airport now opens it: its code appears, then its name, then its runways and the whole airport. Zoom out or move on and it closes. Every airport also has a dot of its own, where airports close together used to share a numbered circle."
 figures:
   - before:

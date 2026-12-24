@@ -7,8 +7,9 @@
 Public marketing site for **MyPreflight** — the electronic flight board for flight simulation.
 
 Static [Astro](https://astro.build) site, no UI framework, no server runtime: the marketing page,
-the [Transponder](https://mypreflight.io/transponder/) download page, the legal pages and two
-changelogs, one for the [web app](https://mypreflight.io/changelog/app/) and one for the
+the [Transponder](https://mypreflight.io/transponder/) download page, the legal pages and three
+changelogs, one each for the [Tracker app](https://mypreflight.io/changelog/app/), the
+[Maps app](https://mypreflight.io/changelog/maps/) and the
 [Transponder](https://mypreflight.io/changelog/transponder/). How to add a changelog entry is in
 `AGENTS.md`, under "Changelog".
 
@@ -35,7 +36,7 @@ Node 26 (see `.nvmrc`).
 ├── src/
 │   ├── components/    Mark, Navbar
 │   ├── content/
-│   │   └── changelog/ app/ and transponder/, one folder per entry: index.md and its screenshots
+│   │   └── changelog/ app/, maps/ and transponder/, one folder per entry: index.md and its screenshots
 │   ├── data/          the Transponder dashboard frame the /transponder page draws
 │   ├── layouts/       page shell — head, theme bootstrap, nav
 │   ├── pages/         file-based routes

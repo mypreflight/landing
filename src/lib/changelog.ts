@@ -2,7 +2,11 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import { CHANGELOG, CHANGELOGS, type ChangelogProduct } from "../constants";
 import { compareVersions } from "./version";
 
-const COLLECTIONS = { app: "appChangelog", transponder: "transponderChangelog" } as const;
+const COLLECTIONS = {
+  app: "appChangelog",
+  maps: "mapsChangelog",
+  transponder: "transponderChangelog",
+} as const;
 
 type ChangelogCollection = (typeof COLLECTIONS)[ChangelogProduct];
 
@@ -38,6 +42,7 @@ export const versionAnchor = (version: string): string => `v${version}`;
 
 const PRODUCT_OF: Record<ChangelogCollection, ChangelogProduct> = {
   appChangelog: "app",
+  mapsChangelog: "maps",
   transponderChangelog: "transponder",
 };
 

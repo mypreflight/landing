@@ -1,6 +1,7 @@
 export const SITE_NAME = "MyPreflight";
 export const SITE_ORIGIN = "https://mypreflight.io";
 export const APP_URL = "https://app.mypreflight.io";
+export const MAPS_URL = "https://maps.mypreflight.io";
 export const DISCORD_URL = "https://discord.gg/YVatSsZQyw";
 export const APP_RELEASES_URL = "https://github.com/mypreflight/app/releases/tag";
 export const TRANSPONDER_RELEASES_URL = "https://github.com/mypreflight/transponder-app/releases/tag";
@@ -495,6 +496,11 @@ export const LLMS = {
       title: "Product",
       links: [
         { label: "MyPreflight app", url: APP_URL, note: "sign in to the flight board" },
+        {
+          label: "MyPreflight Maps",
+          url: MAPS_URL,
+          note: "airport maps for flight simulation, open to anyone: runways, taxiways, terminals, stands and gates, with an address for each airport by ICAO code, such as /EPWA",
+        },
         { label: "Discord", url: DISCORD_URL, note: "development updates, feature requests and support" },
       ],
     },
@@ -512,6 +518,7 @@ export const FOOTER = {
       links: [
         { label: "Sign in", href: `${APP_URL}/sign-in`, external: true },
         { label: "Transponder", href: TRANSPONDER.path, external: false },
+        { label: "Maps", href: MAPS_URL, external: true },
         { label: "Changelog", href: CHANGELOGS.app.path, external: false },
         { label: "Discord", href: DISCORD_URL, external: true },
       ],

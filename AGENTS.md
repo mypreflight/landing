@@ -182,6 +182,10 @@ using the real tokens, wordmark and a product screenshot, then deleted; rebuild 
 rather than hand-drawing one. Social platforms cache aggressively, so after changing it, re-scrape
 through the Facebook Sharing Debugger and LinkedIn Post Inspector.
 
+`@astrojs/sitemap` writes `/sitemap-index.xml` and the list of pages, `/sitemap-0.xml`, on every build,
+and `robots.txt` names the index. `public/sitemap.xml` is the same index at the address people and
+tools try first; it only points at `/sitemap-0.xml`, so it never needs a page added by hand.
+
 `SITE_TITLE` and `SITE_DESCRIPTION` live in `src/constants.ts`, not inline in the page.
 
 ## Machine-readable copies

@@ -215,7 +215,7 @@ const picture = "absolute inset-0 size-full object-cover";
       frame = document.createElement("iframe");
       frame.title = `${name}. ${leaveHint}`;
       frame.className = "size-full";
-      frame.src = `${embedUrl}?${new URLSearchParams({ airport: mapsChoice, at, zoom, theme: theme() })}`;
+      frame.src = `${embedUrl}?${new URLSearchParams({ airport: mapsChoice, zoom, theme: theme(), at })}`;
       enter("loading");
       timeout = window.setTimeout(fail, LOADING_TIMEOUT_MS);
       holder.append(frame);

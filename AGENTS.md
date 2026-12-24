@@ -143,7 +143,8 @@ presses Explore. The stage's `data-state` is the whole state: `rest`, `loading`,
 pointer left or Escape was pressed, so the page scrolls again; the map stays where it was) and
 `failed` (no answer in 20 seconds), which leaves a link to Maps. Below `md` it is always that link,
 because a map that can be dragged would trap a thumb. The picture stays up until the map says it is
-drawn, and the theme is sent on every change. The messages are described in the `AGENTS.md` of
+drawn, and the theme is sent on every change. `at` stays last in the frame's address: browsers that hold a
+Maps version from before the embed would otherwise answer it with the full site. The messages are described in the `AGENTS.md` of
 [mypreflight/maps-app](https://github.com/mypreflight/maps-app); change them in both repos.
 
 Its pictures, `public/maps/<icao>-<theme>.avif`, are `/embed` itself at the section's own view, 1150x400

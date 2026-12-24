@@ -2,10 +2,11 @@
 import Cta from "../components/Cta.astro";
 import Faq from "../components/Faq.astro";
 import Hero from "../components/Hero.astro";
+import MapsExplorer from "../components/MapsExplorer.astro";
 import Section from "../components/Section.astro";
 import Steps from "../components/Steps.astro";
 import VisualSlot from "../components/VisualSlot.astro";
-import { FEATURES, PRODUCT_LEAD, SITE_DESCRIPTION, SITE_TITLE } from "../constants";
+import { FEATURES, MAPS_SECTION, PRODUCT_LEAD, SITE_DESCRIPTION, SITE_TITLE } from "../constants";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -28,6 +29,11 @@ import Layout from "../layouts/Layout.astro";
         </Section>
       ))
     }
+
+    <Section eyebrow={MAPS_SECTION.eyebrow} heading={MAPS_SECTION.heading} lead={MAPS_SECTION.lead} wide>
+      <img slot="icon" src={`${MAPS_SECTION.pictures}/icon.svg`} alt="" width="68" height="68" class="size-full" />
+      <MapsExplorer />
+    </Section>
 
     <Steps />
     <Faq />

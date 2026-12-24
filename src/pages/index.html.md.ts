@@ -9,6 +9,8 @@ import {
   HERO,
   HOW_IT_WORKS,
   LLMS,
+  MAPS_SECTION,
+  MAPS_URL,
   OWNER_NAME,
   OWNER_URL,
   PRODUCT_LEAD,
@@ -30,6 +32,13 @@ const blocks: string[] = [
 for (const feature of FEATURES) {
   blocks.push(`## ${feature.eyebrow}`, `**${feature.heading}**`, feature.lead);
 }
+
+blocks.push(
+  `## ${MAPS_SECTION.eyebrow}`,
+  `**${MAPS_SECTION.heading}**`,
+  `${MAPS_SECTION.lead} Open it at [${MAPS_URL}](${MAPS_URL}), or go straight to an airport:`,
+  MAPS_SECTION.airports.map(({ code, name }) => `- [${name} (${code})](${MAPS_URL}/${code})`).join("\n"),
+);
 
 blocks.push(
   `## ${HOW_IT_WORKS.eyebrow}`,

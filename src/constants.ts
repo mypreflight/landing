@@ -104,6 +104,32 @@ export const FEATURES = [
   },
 ] as const;
 
+export const MAPS_SECTION = {
+  eyebrow: "MyPreflight Maps",
+  heading: "Know the way to your stand before you land.",
+  lead: "Airports drawn like a printed chart, with taxiway letters, holding points and stand numbers. Open to anyone in the browser, without an account.",
+  embedUrl: `${MAPS_URL}/embed`,
+  zoom: 17,
+  airports: [
+    { code: "EPWA", name: "Warsaw Chopin", at: "52.170951,20.966788" },
+    { code: "EDDF", name: "Frankfurt Rhein/Main", at: "50.047418,8.572962" },
+    { code: "EGLL", name: "London Heathrow", at: "51.471674,-0.484174" },
+    { code: "KJFK", name: "New York JFK", at: "40.643508,-73.776548" },
+    { code: "VHHH", name: "Hong Kong Intl", at: "22.312591,113.927327" },
+  ],
+  pictures: "/maps",
+  pictureAlt: "close up on MyPreflight Maps, with its taxiways, terminals and stand numbers.",
+  exploreLabel: "Explore this map",
+  loadingLabel: "Drawing the map",
+  openLabel: "Open this map",
+  chooseLabel: "Choose an airport",
+  leaveHint: "Press Escape to leave the map.",
+  codeLabel: "Another airport, by ICAO or IATA code",
+  codePlaceholder: "ICAO or IATA code",
+  openMapsLabel: "Open Maps",
+  credits: ["For flight simulation only", "© OpenStreetMap · VersaTiles · ESA WorldCover"],
+} as const;
+
 export const HOW_IT_WORKS = {
   eyebrow: "How to get started",
   heading: "Four steps, once.",

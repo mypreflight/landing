@@ -114,7 +114,7 @@ prose it is `MyPreflight`, one word. The two are not interchangeable.
 ## Page layout
 
 The page is one fixed sequence of sections, rendered by `src/pages/index.astro`: hero, product
-lead, four feature sections, how-it-works, FAQ, closing CTA, footer.
+lead, four feature sections, MyPreflight Maps, how-it-works, FAQ, closing CTA, footer.
 
 Every content section goes through **`src/components/Section.astro`** — uppercase eyebrow, `h2`,
 lead paragraph, optional visual slot. It owns the vertical rhythm, the measure and the heading
@@ -135,6 +135,21 @@ The shots are **component crops, not full app views**: at the 544px the slot ren
 whole screen is illegible. They were captured by building a fixed 960x540 stage inside the running
 app at `deviceScaleFactor: 2`, cloning the chosen panels into it, and sizing the content to fill
 16:9 exactly. Reproduce that framing if you replace one.
+
+**The Maps section** (`MapsExplorer.astro`, copy and airports in `MAPS_SECTION`) shows the live map of
+maps.mypreflight.io. It has no number, because Maps is a site of its own rather than a feature of the
+app. It rests on a picture and loads the map, `/embed` on that site in an `iframe`, only when someone
+presses Explore. The stage's `data-state` is the whole state: `rest`, `loading`, `live`, `paused` (the
+pointer left or Escape was pressed, so the page scrolls again; the map stays where it was) and
+`failed` (no answer in 20 seconds), which leaves a link to Maps. Below `md` it is always that link,
+because a map that can be dragged would trap a thumb. The picture stays up until the map says it is
+drawn, and the theme is sent on every change. `at` stays last in the frame's address: browsers that hold a
+Maps version from before the embed would otherwise answer it with the full site. The messages are described in the `AGENTS.md` of
+[mypreflight/maps-app](https://github.com/mypreflight/maps-app); change them in both repos.
+
+Its pictures, `public/maps/<icao>-<theme>.avif`, are `/embed` itself at the section's own view, 1150x400
+at `deviceScaleFactor: 2`, without the buttons and the credits, so the map appears without a jump.
+Take them again when an `at` or `zoom` in `MAPS_SECTION` changes, or when the map's look does.
 
 Never fill a slot with fabricated product UI or invented numbers. Where the seeded dev data made a
 panel read as broken, the fix was to correct the fixture and let the app render it, never to edit

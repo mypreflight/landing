@@ -1,0 +1,296 @@
+---
+import { MAPS_SECTION, MAPS_URL } from "../constants";
+
+const { airports, embedUrl, leaveHint, pictureAlt, pictures, zoom } = MAPS_SECTION;
+const [first] = airports;
+
+const button =
+  "items-center gap-2 rounded-lg bg-indigo-600 text-sm font-bold text-white transition-colors duration-200";
+const picture = "absolute inset-0 size-full object-cover";
+---
+
+<div
+  data-maps
+  data-embed-url={embedUrl}
+  data-maps-url={MAPS_URL}
+  data-leave-hint={leaveHint}
+  data-pictures={pictures}
+  data-zoom={zoom}
+  class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
+>
+  <div
+    data-maps-stage
+    data-state="rest"
+    class="group/stage relative h-75 overflow-hidden bg-gray-200 md:h-100 dark:bg-gray-950"
+  >
+    {
+      airports.map(({ code, name }) => (
+        <div data-maps-picture={code} hidden={code !== first.code}>
+          <img
+            src={`${pictures}/${code.toLowerCase()}-light.avif`}
+            alt={`${name}, ${pictureAlt}`}
+            width="2300"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class:list={[picture, "dark:hidden"]}
+          />
+          <img
+            src={`${pictures}/${code.toLowerCase()}-dark.avif`}
+            alt={`${name}, ${pictureAlt}`}
+            width="2300"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class:list={[picture, "hidden dark:block"]}
+          />
+        </div>
+      ))
+    }
+
+    <p
+      class="absolute top-1 left-1 flex flex-col rounded bg-white/85 px-1.5 py-0.5 text-xs text-gray-600 md:top-auto md:right-1 md:bottom-1 md:left-auto md:flex-row dark:bg-gray-900/85 dark:text-gray-400"
+    >
+      <span>{MAPS_SECTION.credits[0]}<span class="hidden md:inline">&nbsp;·&nbsp;</span></span>
+      <span>{MAPS_SECTION.credits[1]}</span>
+    </p>
+
+    <div
+      data-maps-frame
+      class="pointer-events-none invisible absolute inset-0 opacity-0 transition-opacity duration-300 group-data-[state=live]/stage:pointer-events-auto group-data-[state=live]/stage:visible group-data-[state=live]/stage:opacity-100 group-data-[state=paused]/stage:visible group-data-[state=paused]/stage:opacity-100 motion-reduce:transition-none"
+    >
+    </div>
+
+    <button
+      data-maps-explore
+      type="button"
+      class="group/explore absolute inset-0 hidden cursor-pointer focus-visible:outline-none md:block md:group-data-[state=failed]/stage:hidden md:group-data-[state=live]/stage:hidden"
+    >
+      <span
+        class:list={[
+          button,
+          "absolute bottom-4 left-4 inline-flex h-11 ps-4 pe-5 group-hover/explore:bg-indigo-700 group-focus-visible/explore:outline-2 group-focus-visible/explore:outline-offset-2 group-focus-visible/explore:outline-indigo-500",
+        ]}
+      >
+        <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"></path>
+        </svg>
+        <span class="group-data-[state=loading]/stage:hidden">{MAPS_SECTION.exploreLabel}</span>
+        <span class="hidden group-data-[state=loading]/stage:inline">{MAPS_SECTION.loadingLabel}</span>
+      </span>
+    </button>
+
+    <a
+      data-maps-open
+      href={`${MAPS_URL}/${first.code}`}
+      target="_blank"
+      rel="noopener"
+      class="group/open absolute inset-0 focus-visible:outline-none md:hidden md:group-data-[state=failed]/stage:block"
+    >
+      <span
+        class:list={[
+          button,
+          "absolute bottom-4 left-4 inline-flex h-11 px-4 group-hover/open:bg-indigo-700 group-focus-visible/open:outline-2 group-focus-visible/open:outline-offset-2 group-focus-visible/open:outline-indigo-500",
+        ]}
+      >
+        {MAPS_SECTION.openLabel}
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="flex flex-col border-t border-gray-200 xl:flex-row dark:border-gray-800">
+    <div
+      data-maps-choices
+      role="group"
+      aria-label={MAPS_SECTION.chooseLabel}
+      class="grid grow grid-cols-5 divide-x divide-gray-200 xl:border-e xl:border-gray-200 dark:divide-gray-800 xl:dark:border-gray-800"
+    >
+      {
+        airports.map(({ code, name, at }) => (
+          <button
+            type="button"
+            data-maps-choice={code}
+            data-at={at}
+            data-name={name}
+            aria-pressed={code === first.code ? "true" : "false"}
+            aria-label={`${code}, ${name}`}
+            class="group/choice flex h-13 min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 transition-colors duration-200 not-aria-pressed:hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-500 aria-pressed:bg-indigo-100 md:h-16 md:items-start md:px-2.5 lg:px-4 dark:not-aria-pressed:hover:bg-gray-800 dark:aria-pressed:bg-indigo-500/20"
+          >
+            <span class="font-mono text-sm font-bold text-gray-900 group-aria-pressed/choice:text-indigo-700 dark:text-white dark:group-aria-pressed/choice:text-indigo-300">
+              {code}
+            </span>
+            <span class="hidden max-w-full truncate text-xs text-gray-500 group-aria-pressed/choice:text-gray-700 md:block dark:text-gray-400 dark:group-aria-pressed/choice:text-gray-300">
+              {name}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="flex items-center gap-2 border-t border-gray-200 px-4 py-2.5 xl:w-80 xl:border-t-0 dark:border-gray-800">
+      <input
+        data-maps-code
+        type="text"
+        aria-label={MAPS_SECTION.codeLabel}
+        placeholder={MAPS_SECTION.codePlaceholder}
+        maxlength="4"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        class="h-11 min-w-0 flex-1 rounded-lg border border-gray-300 bg-gray-50 px-3 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-2 focus-visible:outline-indigo-500 md:text-sm dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:placeholder:text-gray-400"
+      />
+      <a
+        data-maps-go
+        href={MAPS_URL}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-gray-300 px-3.5 text-sm font-bold whitespace-nowrap text-gray-900 transition-colors duration-200 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
+      >
+        {MAPS_SECTION.openMapsLabel}
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  type State = "rest" | "loading" | "live" | "paused" | "failed";
+
+  const LOADING_TIMEOUT_MS = 20_000;
+
+  const root = document.querySelector<HTMLElement>("[data-maps]");
+  const part = <T extends HTMLElement>(name: string) => root?.querySelector<T>(`[data-maps-${name}]`) ?? null;
+
+  const stage = part("stage");
+  const holder = part("frame");
+  const explore = part<HTMLButtonElement>("explore");
+  const open = part<HTMLAnchorElement>("open");
+  const choices = part("choices");
+  const code = part<HTMLInputElement>("code");
+  const go = part<HTMLAnchorElement>("go");
+
+  if (root && stage && holder && explore && open && choices && code && go) {
+    const { embedUrl = "", mapsUrl = "", leaveHint = "", pictures: pictureFolder = "", zoom = "" } = root.dataset;
+    const mapsOrigin = new URL(mapsUrl).origin;
+    const buttons = [...choices.querySelectorAll<HTMLButtonElement>("[data-maps-choice]")];
+    const pictures = [...root.querySelectorAll<HTMLElement>("[data-maps-picture]")];
+
+    let frame: HTMLIFrameElement | null = null;
+    let timeout = 0;
+    let isPointerInside = true;
+    let hadFocus = false;
+
+    const theme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+    const chosen = () => buttons.find((button) => button.getAttribute("aria-pressed") === "true") ?? buttons[0];
+    const isIn = (...states: State[]) => states.some((state) => state === stage.dataset.state);
+
+    const enter = (state: State) => {
+      stage.dataset.state = state;
+      explore.setAttribute("aria-busy", String(state === "loading"));
+    };
+
+    const removeFrame = () => {
+      window.clearTimeout(timeout);
+      frame?.remove();
+      frame = null;
+    };
+
+    const fail = () => {
+      removeFrame();
+      enter("failed");
+    };
+
+    const goLive = () => {
+      enter("live");
+      if (hadFocus) frame?.focus({ preventScroll: true });
+    };
+
+    const load = () => {
+      const { mapsChoice = "", at = "", name = "" } = chosen().dataset;
+      frame = document.createElement("iframe");
+      frame.title = `${name}. ${leaveHint}`;
+      frame.className = "size-full";
+      frame.src = `${embedUrl}?${new URLSearchParams({ airport: mapsChoice, at, zoom, theme: theme() })}`;
+      enter("loading");
+      timeout = window.setTimeout(fail, LOADING_TIMEOUT_MS);
+      holder.append(frame);
+    };
+
+    const pause = () => {
+      isPointerInside = false;
+      if (isIn("live")) enter("paused");
+    };
+
+    const choose = (button: HTMLButtonElement) => {
+      removeFrame();
+      enter("rest");
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+      for (const picture of pictures) picture.hidden = picture.dataset.mapsPicture !== button.dataset.mapsChoice;
+      open.href = `${mapsUrl}/${button.dataset.mapsChoice}`;
+    };
+
+    explore.addEventListener("click", () => {
+      if (isIn("loading")) return;
+      isPointerInside = true;
+      hadFocus = document.activeElement === explore;
+      if (isIn("paused")) goLive();
+      else load();
+    });
+
+    stage.addEventListener("pointerenter", () => {
+      isPointerInside = true;
+    });
+    stage.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") pause();
+    });
+    for (const away of ["pointerdown", "focusin"]) {
+      document.addEventListener(away, ({ target }) => {
+        if (target instanceof Node && !stage.contains(target)) pause();
+      });
+    }
+
+    window.addEventListener("message", ({ source, origin, data }) => {
+      if (!frame || source !== frame.contentWindow || origin !== mapsOrigin) return;
+      if (data?.mypreflightMaps === "left" && isIn("live")) {
+        pause();
+        explore.focus();
+      }
+      if (!isIn("loading")) return;
+      if (data?.mypreflightMaps === "failed") fail();
+      if (data?.mypreflightMaps !== "ready") return;
+      window.clearTimeout(timeout);
+      frame.contentWindow?.postMessage({ theme: theme() }, mapsOrigin);
+      if (isPointerInside) goLive();
+      else enter("paused");
+    });
+
+    new MutationObserver(() => {
+      if (isIn("live", "paused")) frame?.contentWindow?.postMessage({ theme: theme() }, mapsOrigin);
+    }).observe(document.documentElement, { attributeFilter: ["class"] });
+
+    for (const button of buttons) button.addEventListener("click", () => choose(button));
+
+    const preload = () => {
+      for (const { dataset } of buttons) {
+        new Image().src = `${pictureFolder}/${dataset.mapsChoice?.toLowerCase()}-${theme()}.avif`;
+      }
+    };
+    choices.addEventListener("pointerenter", preload, { once: true });
+    choices.addEventListener("focusin", preload, { once: true });
+
+    const typedAddress = () => {
+      const typed = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      go.href = typed.length >= 3 ? `${mapsUrl}/${typed}` : mapsUrl;
+    };
+    code.addEventListener("input", typedAddress);
+    code.addEventListener("keydown", ({ key }) => {
+      if (key === "Enter") go.click();
+    });
+    typedAddress();
+  }
+</script>

@@ -255,7 +255,7 @@ export const CHANGELOGS = {
     lead: "MyPreflight Maps shows any airport we hold, without an account. Here's what we've been building into it, newest first, and wherever a screen changed, you can flip between how it looked before and after.",
     releasesUrl: MAPS_RELEASES_URL,
     versionExample: "1.4.0",
-    areas: ["Map", "Airports", "Sharing"],
+    areas: ["Map", "Airports", "Sharing", "App"],
   },
   transponder: {
     name: "Transponder",

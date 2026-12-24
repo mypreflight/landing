@@ -7,6 +7,7 @@ import Section from "../components/Section.astro";
 import Steps from "../components/Steps.astro";
 import VisualSlot from "../components/VisualSlot.astro";
 import { FEATURES, MAPS_SECTION, PRODUCT_LEAD, SITE_DESCRIPTION, SITE_TITLE } from "../constants";
+import { MAPS_BRAND } from "../content/maps-brand";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -31,7 +32,7 @@ import Layout from "../layouts/Layout.astro";
     }
 
     <Section eyebrow={MAPS_SECTION.eyebrow} heading={MAPS_SECTION.heading} lead={MAPS_SECTION.lead} wide>
-      <img slot="icon" src={`${MAPS_SECTION.pictures}/icon.svg`} alt="" width="68" height="68" class="size-full" />
+      <img slot="icon" src={`${MAPS_BRAND.assets}/icon.svg`} alt="" width="68" height="68" class="size-full rounded-xl sm:rounded-2xl" />
       <MapsExplorer />
     </Section>
 

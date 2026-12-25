@@ -1,6 +1,6 @@
 ---
 title: "Maps opens on a globe, with one search and no list"
-date: 2026-12-25T21:00:00Z
+date: 2026-12-25T19:20:10Z
 version: "1.12.0"
 area: "Map"
 summary: "MyPreflight Maps now opens on a globe, and one press switches to a flat map. The list of airports is gone, so the map has the screen. On a computer and a phone there is one search bar, and an open airport has a small card with large boxes for runways, terminals, stands and gates."

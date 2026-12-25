@@ -10,11 +10,6 @@ const RELEASE_REPOS = {
   maps: "mypreflight/maps-app",
   transponder: "mypreflight/transponder-app",
 };
-const SEE_IT = {
-  app: { name: "MyPreflight", url: "https://app.mypreflight.io" },
-  maps: { name: "MyPreflight Maps", url: "https://maps.mypreflight.io" },
-  transponder: { name: "MyPreflight Transponder", url: `${SITE}/transponder` },
-};
 const MAX_CONTENT = 2000;
 const MAX_IMAGES = 10;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -90,12 +85,11 @@ const load = (folder) => {
   if (parsed.body.includes("—")) errors.push("No em dashes: use a colon, a comma or a full stop.");
   const heading = parsed.body.split("\n")[0];
   if (!/^\*\*[^*].*\*\*$/.test(heading))
-    errors.push("Start with a bold heading line: **Vertical profile is now zoomable!**");
+    errors.push("Start with a bold heading line: **New in MyPreflight: a vertical profile you can zoom**");
   if (/\d+\.\d+\.\d+/.test(heading)) errors.push("Leave the version out of the heading; the closing line names it.");
 
   const link = `${SITE}/changelog/${changelog}/?version=${version}`;
-  const see = SEE_IT[changelog] ?? SEE_IT.app;
-  const content = `${parsed.body}\n\nChanges were introduced in [v${version}](${link}), see it in action on [${see.name}](${see.url})!`;
+  const content = `${parsed.body}\n-# Version ${version} · [Changelog](${link}) · For flight simulation only`;
   if (content.length > MAX_CONTENT) {
     errors.push(`The post is ${content.length} characters with the closing line; Discord allows ${MAX_CONTENT}.`);
   }

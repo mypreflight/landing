@@ -1,6 +1,6 @@
 ---
 title: "An airport's icon shows how big and busy it is"
-date: 2026-12-25T22:00:00Z
+date: 2026-12-25T20:56:01Z
 version: "1.14.0"
 area: "Map"
 summary: "On MyPreflight Maps, each airport's icon now says what kind of airport it is: an international hub, a commercial airport, a local one, or one mostly for business jets. The busiest hubs and commercial airports have larger icons. Search results are grouped the same way."

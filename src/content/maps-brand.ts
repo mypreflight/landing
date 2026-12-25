@@ -112,11 +112,12 @@ export const PIN: BrandChapter = {
 export const RUNWAY: BrandChapter = {
   id: "runway",
   label: "The runway",
-  heading: "Runway 33 at Warsaw Chopin opens the app",
+  heading: "Runway 33 at Warsaw Chopin opens the app on a phone or tablet",
   lead: "The splash is the end of a real runway, with its number in red and the grass, aprons and taxiways around it. Warsaw is one of the airports the map was first worked out on.",
   rules: [
     "It fills the whole screen, in light and dark, with the runway end near the middle so any screen can crop it.",
     "The name stands at the bottom left, clear of the runway and its number.",
+    "A computer has no splash: it shows the panel straight away, and the map comes up behind it.",
     "A page without a map, such as Page not found, stands on the same runway with its message on a card.",
     "The site's own preview picture shows it too.",
     "Don't redraw it with another airport, tilt it or put anything else on the runway.",

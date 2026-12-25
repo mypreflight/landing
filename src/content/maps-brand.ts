@@ -66,7 +66,8 @@ export const NAME: BrandChapter = {
   lead: 'The name is written in lowercase with "preflight" in bold, and Maps follows in a lighter gray. It is live text in Noto Sans, never a picture. In small places the pin stands to its left and is the only indigo beside it.',
   rules: [
     "The name is Gray 700 on light and white on dark. Maps is Gray 500 on light and Gray 400 on dark.",
-    "Large, as on the splash, the wordmark stands alone. In the app, on a phone too, and on a preview picture it has the pin.",
+    "Large, as on the splash, the wordmark stands alone. On a preview picture and a slide it has the pin.",
+    'In the app the pin stands alone, inside the search bar, which says "Search MyPreflight Maps".',
     "The pin is 1.6 times as tall as the type size, and the gap is 0.45 times the type size.",
     "Leave free space of half the pin's height on every side.",
     "The smallest logo has 16 px type. Below that, use the pin alone.",
@@ -112,11 +113,12 @@ export const PIN: BrandChapter = {
 export const RUNWAY: BrandChapter = {
   id: "runway",
   label: "The runway",
-  heading: "Runway 33 at Warsaw Chopin opens the app",
+  heading: "Runway 33 at Warsaw Chopin opens the app on a phone or tablet",
   lead: "The splash is the end of a real runway, with its number in red and the grass, aprons and taxiways around it. Warsaw is one of the airports the map was first worked out on.",
   rules: [
     "It fills the whole screen, in light and dark, with the runway end near the middle so any screen can crop it.",
     "The name stands at the bottom left, clear of the runway and its number.",
+    "A computer has no splash: it shows the search bar straight away, and the map comes up behind it.",
     "A page without a map, such as Page not found, stands on the same runway with its message on a card.",
     "The site's own preview picture shows it too.",
     "Don't redraw it with another airport, tilt it or put anything else on the runway.",
@@ -247,12 +249,13 @@ export const PREVIEW_MEASURES: readonly BrandRow[] = [
 export const INTERFACE: BrandChapter = {
   id: "interface",
   label: "Interface",
-  heading: "One panel, and the map keeps the rest",
-  lead: "On a computer the panel sits at the top left. On a phone the logo and the search stand at the top, and the panel is a sheet at the bottom, where a thumb reaches it. Nothing else floats over the map except the zoom, the theme, the credits, the way to MyPreflight and, while the map is turned, the compass.",
+  heading: "One search bar, and the map keeps the rest",
+  lead: "The search bar, with the pin in it, stands at the top: at the left on a computer, across the screen on a phone. An open airport has a card, under the search on a computer and as a sheet at the bottom of a phone, where a thumb reaches it. Nothing else floats over the map except the zoom, the switch between globe and flat, the theme, the credits, the way to MyPreflight and, while the map is turned, the compass.",
   rules: [
-    "Panels are flat: white or Gray 900, a 1 px border, 12 px corners, no shadow.",
-    "Buttons and fields have 8 px corners, and are at least 44 px tall on a touch screen.",
-    "On a phone the logo stands straight on the map, with a thin outline of the land around its letters so it reads over anything.",
+    "Everything over the map is flat: white or Gray 900, a 1 px border, no shadow.",
+    "Shapes are round. The search bar, the buttons and the zoom have fully round ends, the card and the sheet have corners of 26 to 28 px, and the boxes in them 16 px.",
+    "Anything pressed is at least 44 px tall on a touch screen.",
+    "What the map shows is switched with large boxes, each with its count. One that is on is tinted indigo and ticked.",
     "On a phone the map fades into the bar above it, which has the colour of the sheet, in a browser and on a home screen alike.",
     "The compass needle is gray, because red belongs to runway numbers.",
     "One indigo button at most. Open MyPreflight is a quiet one.",

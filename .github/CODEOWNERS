@@ -1,0 +1,10 @@
+# By default, the backs team reviews every change
+*                 @mypreflight/backs
+
+# Files and directories required to be reviewed by the admins
+/.github/         @mypreflight/admins
+/.gitignore       @mypreflight/admins
+/.nvmrc           @mypreflight/admins
+/astro.config.mjs @mypreflight/admins
+/biome.json       @mypreflight/admins
+/tsconfig.json    @mypreflight/admins

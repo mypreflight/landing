@@ -130,7 +130,11 @@ export const PRIVACY_SHORT: Policy = {
         },
         {
           kind: "paragraph",
-          text: "On MyPreflight Maps (maps.mypreflight.io) we count visits with Cloudflare Web Analytics: which pages are opened, the site a visitor came from, the country, and the type of browser and device. It sets no cookies, stores nothing on your device, and does not identify you or follow you to other sites.",
+          text: "On MyPreflight Maps (maps.mypreflight.io) we count visits with Cloudflare Web Analytics: which pages are opened, the site a visitor came from, the country, and the type of browser and device. The counting sets no cookies, stores nothing on your device, and does not identify you or follow you to other sites.",
+        },
+        {
+          kind: "paragraph",
+          text: "MyPreflight Maps also keeps two of your choices in your browser: light or dark, and the globe or the flat map. They stay on your device, are never sent to us, and are not used to count visits. Clearing the site’s data in your browser removes them.",
         },
         {
           kind: "paragraph",
@@ -478,6 +482,10 @@ export const PRIVACY_LONG: Policy = {
         {
           kind: "paragraph",
           text: "MyPreflight Maps (maps.mypreflight.io) uses Cloudflare Web Analytics to count visits. A script from Cloudflare reports the address of the page opened, the page the visitor came from, the time and how fast the page loaded. The country and the type of browser and device are derived from the request. As with any request on the internet, Cloudflare’s servers receive the visitor’s IP address when the report is sent. According to Cloudflare, the service uses no cookies or local storage and does not fingerprint individuals. We see totals only, never a single visitor. It is not used in the MyPreflight app or on mypreflight.io.",
+        },
+        {
+          kind: "paragraph",
+          text: "MyPreflight Maps also keeps two of your choices in your browser: light or dark, and the globe or the flat map. They stay on your device, are never sent to us, and are not used to count visits. Clearing the site’s data in your browser removes them.",
         },
         {
           kind: "paragraph",

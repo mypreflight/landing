@@ -138,6 +138,10 @@ export const PRIVACY_SHORT: Policy = {
         },
         {
           kind: "paragraph",
+          text: "If you sign in on MyPreflight Maps, your browser also keeps what holds you signed in and your name. They are needed for the sign-in, and signing out removes them. The sign-in ends by itself after 7 days without a visit.",
+        },
+        {
+          kind: "paragraph",
           text: "Because the cookies currently described are necessary or functional rather than advertising/analytics tracking, a separate opt-in cookie banner may not be required for the current implementation. However, this must change if you later add non-essential analytics, advertising, social-media tracking, or similar technologies. In that case, users should be able to accept or refuse those technologies before they are set.",
         },
       ],
@@ -486,6 +490,10 @@ export const PRIVACY_LONG: Policy = {
         {
           kind: "paragraph",
           text: "MyPreflight Maps also keeps two of your choices in your browser: light or dark, and the globe or the flat map. They stay on your device, are never sent to us, and are not used to count visits. Clearing the site’s data in your browser removes them.",
+        },
+        {
+          kind: "paragraph",
+          text: "If you sign in on MyPreflight Maps, the site also stores your session tokens, your name, your account identifier and your preferred weather and ATIS sources in your browser’s local storage. This is strictly necessary to keep you signed in. The tokens are sent only to MyPreflight, to load what you ask for. While you sign in, the site also keeps a one-time code and the page to bring you back to, and removes both when you return. Signing out removes all of it, and a session ends after 7 days without use. You can see that session, and end it, under Signed-in devices on your account page in the app.",
         },
         {
           kind: "paragraph",

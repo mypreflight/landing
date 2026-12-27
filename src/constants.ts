@@ -29,7 +29,7 @@ export const APP_PATH_PREFIXES = ["/map"] as const;
 
 export const SITE_TITLE = `${SITE_NAME}, the electronic flight board for flight simulation`;
 export const SITE_DESCRIPTION =
-  "Flight dispatch, real briefing materials, live tracking and a logbook for flight simulation, in one dashboard that runs in your browser. Launching late 2026.";
+  "Flight dispatch, real briefing materials, live tracking and a logbook for flight simulation, in one dashboard that runs in your browser. Launching in January 2027.";
 
 export const OG_IMAGE = {
   path: "/og.png",
@@ -50,7 +50,7 @@ export const HERO = {
   },
   lead: "Flight dispatch, real briefing materials, live tracking and a logbook, in one tool available in your browser and mobile devices.",
   note: [
-    "Product is currently in early test phase, and the public launch is scheduled for late 2026.",
+    "Product is currently in early test phase, and the public launch is scheduled for January 2027.",
     "Join our Discord, to not miss it!",
   ],
 } as const;
@@ -498,12 +498,12 @@ export const TRANSPONDER = {
 
 export const CLOSING_CTA = {
   heading: "We are building it now.",
-  lead: "Launch is scheduled for late 2026. Come and help shape what the board becomes.",
+  lead: "Launch is scheduled for January 2027. Come and help shape what the board becomes.",
 } as const;
 
 export const LLMS = {
   summary:
-    "MyPreflight is a set of connected tools for flight simulation: flight dispatch, real briefing materials, live tracking and a logbook, combined in one dashboard that runs in the browser. It is in early testing, and the public launch is scheduled for late 2026.",
+    "MyPreflight is a set of connected tools for flight simulation: flight dispatch, real briefing materials, live tracking and a logbook, combined in one dashboard that runs in the browser. It is in early testing, and the public launch is scheduled for January 2027.",
   detail: [
     "The board reads a flight plan from SimBrief, or a booking made with a virtual airline, and prepares the documents dispatch would hand to a crew: a passenger information list, cargo manifests and load plans. It works out what sort of flight it is, then has the route, the weather and the NOTAMs ready before you reach the cockpit.",
     "Once the leg is live, position, altitude and phase update as you fly, and the aircraft, crew, cargo and times stay pinned to the flight. Every leg files itself the moment you shut down, so hours on type, fields visited and landings counted day and night all end up in the logbook.",
@@ -589,6 +589,6 @@ export const FOOTER = {
   creditPrefix: " a digital product created by",
   description: [
     "MyPreflight is a set of connected tools for flight simulation. Flight dispatch, real briefing materials, live tracking and logbook combined in one, convenient dashboard.",
-    "The board is under heavy development, and general launch is scheduled for late 2026. Development updates are posted on Discord regularly.",
+    "The board is under heavy development, and general launch is scheduled for January 2027. Development updates are posted on Discord regularly.",
   ],
 } as const;

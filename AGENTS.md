@@ -19,8 +19,8 @@ Anything shared between repos belongs in the knowledge base; this file keeps wha
 
 Public marketing site for MyPreflight, the electronic flight board for flight simulation. The
 application itself lives in a separate repository (`flight-tracker-app`); this repo is the landing
-site only. The product is flagged as in development in the hero, with launch scheduled for late
-2026.
+site only. The product is flagged as in development in the hero, with launch scheduled for
+January 2027.
 
 Routes: the marketing page at `/`, the Transponder's download page at `/transponder` (see
 "Transponder page" below), the Maps brandbook at `/brand/maps` (see "Maps brandbook" below), `/privacy`, `/terms`, three changelogs at `/changelog/app`,

@@ -138,7 +138,7 @@ export const PRIVACY_SHORT: Policy = {
         },
         {
           kind: "paragraph",
-          text: "If you sign in on MyPreflight Maps, your browser also keeps what holds you signed in and your name. They are needed for the sign-in, and signing out removes them. The sign-in ends by itself after 7 days without a visit.",
+          text: "If you sign in on MyPreflight Maps, your browser also keeps what holds you signed in, your name and your email address. They are needed for the sign-in, and signing out removes them. The sign-in ends by itself after 7 days without a visit.",
         },
         {
           kind: "paragraph",
@@ -493,7 +493,7 @@ export const PRIVACY_LONG: Policy = {
         },
         {
           kind: "paragraph",
-          text: "If you sign in on MyPreflight Maps, the site also stores your session tokens, your name, your account identifier and your preferred weather and ATIS sources in your browser’s local storage. This is strictly necessary to keep you signed in. The tokens are sent only to MyPreflight, to load what you ask for. While you sign in, the site also keeps a one-time code and the page to bring you back to, and removes both when you return. Signing out removes all of it, and a session ends after 7 days without use. You can see that session, and end it, under Signed-in devices on your account page in the app.",
+          text: "If you sign in on MyPreflight Maps, the site also stores your session tokens, your name, your email address, your account identifier and your preferred weather and ATIS sources in your browser’s local storage. This is strictly necessary to keep you signed in and to show whose account it is. The tokens are sent only to MyPreflight, to load what you ask for. While you sign in, the site also keeps a one-time code and the page to bring you back to, and removes both when you return. Signing out removes all of it, and a session ends after 7 days without use. You can see that session, and end it, under Signed-in devices on your account page in the app.",
         },
         {
           kind: "paragraph",

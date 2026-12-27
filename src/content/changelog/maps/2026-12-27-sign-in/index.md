@@ -1,9 +1,9 @@
 ---
-title: "Sign in on Maps for the weather, NOTAMs and closures"
+title: "Sign in on Maps for NOTAMs, closures and the weather"
 date: 2026-12-27T17:30:00Z
 version: "1.18.0"
 area: "Airports"
-summary: "Sign in on MyPreflight Maps with your MyPreflight account and an airport's card shows its METAR, TAF, ATIS and NOTAMs. Closed runways and taxiways turn red on the map, and runways in use turn green. The map itself stays open to everyone."
+summary: "Sign in on MyPreflight Maps with your MyPreflight account and an airport's card shows its NOTAMs, with closed runways and taxiways in red on the map. Where a flight is using the airport, you also get the latest METAR, TAF and ATIS, with the runways in use in green."
 figures:
   - before:
       light: ./map-before-light.avif
@@ -27,4 +27,4 @@ figures:
 footnote: "Boston is shown with demo weather and NOTAMs."
 ---
 
-Until now, Weather and NOTAMs on Maps sent you to the app, and the map drew a closed runway like any other. Press Sign in and the app takes care of it: if you're signed in there already, you come straight back to the same airport and tab. Weather is refreshed while a flight on MyPreflight uses the airport. Anywhere else you see the last report we have, with how old it is. Maps now has its own line under [Signed-in devices](/changelog/app/2026-12-27-maps-in-signed-in-devices/) in the app, where you can sign it out.
+Until now, Weather and NOTAMs on Maps sent you to the app, and the map drew a closed runway like any other. Press Sign in and the app takes care of it: if you're signed in there already, you come straight back to the same airport and tab. Weather is refreshed while a flight on MyPreflight uses the airport. Anywhere else you see the last report we have, with how old it is, or none. The map itself still needs no account. Maps now has its own line under [Signed-in devices](/changelog/app/2026-12-27-maps-in-signed-in-devices/) in the app, where you can sign it out.

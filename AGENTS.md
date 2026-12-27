@@ -401,35 +401,33 @@ changelog: app
 version: "2.132.0"
 ---
 
-**Vertical profile is now live, clickable and zoomable!**
+**New in MyPreflight: a vertical profile you can zoom**
 
-The vertical profile now sits under the map on the Tracking view, ...
+The vertical profile sits under the map on the [Tracking view](https://app.mypreflight.io), ...
 ```
 
 `changelog` is `app`, `maps` or `transponder`, and `version` must match an entry in that changelog. The body
-is the message exactly as Discord shows it, in Discord's markdown: a short bold heading saying what
-pilots get, without the version, then a short description. Don't write the closing line: the script
-appends `Changes were introduced in [v<version>](https://mypreflight.io/changelog/<changelog>/?version=<version>), see it in action on [MyPreflight](https://app.mypreflight.io)!`
-(a Maps app post points at MyPreflight Maps instead, a Transponder post at the Transponder page), and the whole message, closing line
-included, must fit Discord's 2,000 characters. The check fails on a heading that isn't bold or
-names a version. Every post goes out with
-embeds suppressed, so links show no preview card while the attached images still do, and it pings
-nobody.
+is the message exactly as Discord shows it, in Discord's markdown:
 
-A post covers what a pilot can now do, not one changelog entry: one release can be one post with
-several slides, and small fixes get none. It goes in the landing PR of the last changelog entry it
-covers. The images are the 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1.
+- **Heading:** one bold line that names what's new, starting with `New in MyPreflight:`, `New on MyPreflight Maps:`
+  or `New in the Transponder:`. No version, no exclamation mark.
+- **Text:** a few plain sentences on what a pilot can do, with a link to the exact airport or page. Don't repeat
+  the slide. Use bullets only for a list of separate things, without a bold label on each.
+- **Closing line:** don't write it. The script adds, in Discord's small text,
+  `-# Version <version> · [Changelog](https://mypreflight.io/changelog/<changelog>/?version=<version>) · For flight simulation only`.
 
-A Maps post's slides carry the Maps logo at the top left instead of the main one and the corner label: in the copy
-of the skill's `slides.html`, show `public/brand/maps/pin.svg` 64 px tall with `mypreflight Maps` beside it at 40 px,
-in the grays of the Maps brandbook, and let the footer name `maps.mypreflight.io`.
+The whole message, closing line included, must fit Discord's 2,000 characters. The check fails on a heading that
+isn't bold or names a version. Every post goes out with embeds suppressed, so links show no preview card while
+the attached images still do, and it pings nobody. Posts up to 25 December 2026 have an older look; don't copy them.
 
-Each slide stands on a background drawn from what the update delivered, never on the flat page
-colour: the airport with its runways in use for an airport feature, the route or the fuel along it
-for a flight plan, the sky over the city at that hour for a place. A feature with none of its own
-takes the flight or the airport its screenshots show. The background comes from the same seeded
-data as the screenshots, so it shows nothing the app doesn't. The skill's `worlds.js` draws it, and
-the skill says which data feeds each kind.
+A post covers what a pilot can now do, not one changelog entry, and small fixes get none. It goes in the landing PR
+of the last changelog entry it covers.
+
+The images are 1920x1080 slides from the app repo's `app-screenshots` skill, at scale 1. Each shows the new part of
+the app, close up, beside the feature's name, with the product, version and date across the top. One slide is the
+norm. Slides have no drawn background and no before and after pair, which belong to the changelog, and they are
+pictures, never video. A slide on a flat colour is only for the biggest releases, and only after Oskar has said yes
+to it for that release: **always ask first**.
 
 **Merging is publishing.** `scripts/discord.mjs` does both halves:
 

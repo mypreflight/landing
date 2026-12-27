@@ -12,8 +12,8 @@ figures:
     after:
       light: ./map-after-light.avif
       dark: ./map-after-dark.avif
-      alt: "Boston once signed in: the Weather tab shows wind 210 degrees at 9 knots, visibility 10 miles, few clouds at 4,000 ft and 24 degrees. On the map runway 04L/22R and parts of taxiways T, P and D are red, runways 04R and 33L are green."
-      caption: "Red is closed, green is in use for takeoff or landing."
+      alt: "Boston once signed in: the Weather tab shows wind 210 degrees at 9 knots, visibility 10 miles, few clouds at 4,000 ft and 24 degrees. On the map runway 04L/22R and parts of taxiways T, P and D are red, runways 04R and 33L are green. Green chevrons lead in to 04R and out past the far end of 33L."
+      caption: "Red is closed, green is in use. The chevrons show which way aircraft land and take off."
   - after:
       light: ./closure-after-light.avif
       dark: ./closure-after-dark.avif
